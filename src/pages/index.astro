@@ -144,18 +144,18 @@ const rest = projects.filter((p) => !p.lead);
     <section id="publications" class="section bg-mist">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <div><h2 class="h-section lg:sticky lg:top-28">Publications</h2></div>
-        <div class="space-y-14">
+        <div class="space-y-9">
           <div>
             <h3 class="kicker">Peer-reviewed</h3>
             <ol class="mt-2 divide-y divide-line">
               {publications.map((p) => (
-                <li class="reveal grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                <li class="reveal grid gap-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
                   <div>
-                    <p class="font-serif text-[19px] leading-snug">{p.title}</p>
-                    <p class="mt-1.5 text-[15px] text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)}</p>
-                    <p class="mt-0.5 text-[15px] italic text-mute">{p.venue}</p>
+                    <p class="font-serif text-[17px] leading-snug">{p.title}</p>
+                    <p class="mt-1 text-[14px] text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)}</p>
+                    <p class="text-[14px] italic text-mute">{p.venue}</p>
                   </div>
-                  <span class="text-[14px] tabular-nums text-mute sm:pt-1">{p.year}</span>
+                  <span class="text-[14px] tabular-nums text-mute sm:pt-0.5">{p.year}</span>
                 </li>
               ))}
             </ol>
@@ -164,10 +164,10 @@ const rest = projects.filter((p) => !p.lead);
           <div>
             <h3 class="kicker">Manuscripts in preparation</h3>
             <ol class="mt-2 divide-y divide-line">
-              <li id="biomedcloud-paper" class="reveal py-5">
-                <p class="font-serif text-[19px] leading-snug">{featuredManuscript.title}</p>
-                <p class="mt-1.5 text-[15px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
-                <details class="arch mt-3">
+              <li id="biomedcloud-paper" class="reveal py-3">
+                <p class="font-serif text-[17px] leading-snug">{featuredManuscript.title}</p>
+                <p class="mt-1 text-[14px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
+                <details class="arch">
                   <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] font-medium text-accent">
                     <span class="chev transition">›</span> Architecture diagram
                   </summary>
@@ -178,21 +178,21 @@ const rest = projects.filter((p) => !p.lead);
                 </details>
               </li>
               {manuscripts.map((t) => (
-                <li class="reveal py-5">
-                  <p class="font-serif text-[19px] leading-snug">{t}</p>
-                  <p class="mt-1.5 text-[15px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
+                <li class="reveal py-3">
+                  <p class="font-serif text-[17px] leading-snug">{t}</p>
+                  <p class="mt-1 text-[14px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
                 </li>
               ))}
             </ol>
           </div>
 
           <div>
-            <h3 class="kicker">Patents (China)</h3>
+            <h3 class="kicker">Patents</h3>
             <ol class="mt-2 divide-y divide-line">
               {patents.map(([t, n, y]) => (
-                <li class="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-                  <p class="text-[16px] leading-snug">{t}</p>
-                  <span class="text-[14px] tabular-nums text-mute">{n} · {y}</span>
+                <li class="grid gap-0.5 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                  <p class="text-[14px] leading-snug">{t}</p>
+                  <span class="text-[13px] tabular-nums text-mute">{n} · {y}</span>
                 </li>
               ))}
             </ol>
