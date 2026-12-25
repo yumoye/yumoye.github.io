@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moye Yu</title>
-<meta name="claude:search" content="Academic personal website of a physician and biomedical engineering Ph.D. student working on AI for medical imaging. It shows a portrait photo, a short bio, a gallery of mammography, breast MRI, CT and fundus images, research projects, a cloud platform paper with a demo link and architecture diagram, publications, patents, experience, education and honors on a white page with a dark image band. Also known as an academic homepage, researcher profile or online CV.">
+<meta name="claude:search" content="Academic personal website of a physician and biomedical engineering Ph.D. student working on AI for medical imaging. It shows a portrait photo, a short bio, a gallery of mammography, breast MRI, CT and fundus images, research projects, demo cards for three research platforms, a cloud platform paper with an architecture diagram, publications, patents, experience, education and honors on a white page with a dark image band. Also known as an academic homepage, researcher profile or online CV.">
 <meta name="description" content="Moye Yu — physician and Ph.D. student in Biomedical Engineering at Purdue University, working on AI for medical imaging and cloud-native imaging platforms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +94,21 @@ h3.sub:first-of-type{margin-top:0}
 .skills{display:grid;gap:18px}
 .skills b{display:block;margin-bottom:4px}
 
-.plinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:6px;font-size:15px}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.dcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.art{display:block;width:100%;height:auto}
+.dbody{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.dtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.pill.live{background:#ff4d6d;color:#fff}
+.dbody .sub{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.dbody p{margin:0 0 12px}
+.dbody .tags{margin-top:auto}
+.dlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dlinks a,.dlinks span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px}
+.dlinks a.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.dlinks span{color:var(--mute);border-style:dashed}
+.dnote{font-size:14px;color:var(--mute);margin:18px 0 0;max-width:90ch}.plinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:6px;font-size:15px}
 .plinks a{font-weight:600}
 .plinks span{color:var(--mute);font-size:14px}
 .arch{margin-top:10px}
@@ -115,7 +129,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <b>Moye Yu</b>
     <div class="scroll">
-      <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#research">Research</a><a href="#demo">Demo</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -153,6 +167,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
+<section class="band" id="demo">
+  <div class="wrap">
+    <h2>Demo</h2>
+    <div class="demos" id="demos">
+      <article class="dcard">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration: a browser sending a job to one of three cloud instance types">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <rect x="22" y="56" width="96" height="68" rx="8" fill="#141922" stroke="#3a4150"/>
+          <rect x="22" y="56" width="96" height="14" rx="7" fill="#262d38"/>
+          <circle cx="32" cy="63" r="2.5" fill="#ff4d6d"/><circle cx="41" cy="63" r="2.5" fill="#9aa3b1"/><circle cx="50" cy="63" r="2.5" fill="#9aa3b1"/>
+          <rect x="34" y="80" width="40" height="34" rx="3" fill="#2a3140"/><rect x="80" y="82" width="28" height="5" rx="2" fill="#3a4150"/><rect x="80" y="93" width="22" height="5" rx="2" fill="#3a4150"/><rect x="80" y="104" width="26" height="5" rx="2" fill="#3a4150"/>
+          <line x1="126" y1="90" x2="186" y2="56" stroke="#ff4d6d" stroke-width="2"/><polygon points="190,54 180,54 185,61" fill="#ff4d6d"/>
+          <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
+            <rect x="196" y="40" width="102" height="30" rx="6" fill="#2a1219" stroke="#ff4d6d" stroke-width="1.5"/><text x="210" y="60" fill="#fff">CPU · c7i</text>
+            <rect x="196" y="78" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="98" fill="#c3c9d3">CPU · r7i</text>
+            <rect x="196" y="116" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="136" fill="#c3c9d3">GPU · g5</text>
+          </g>
+        </svg>
+        <div class="dbody"></div>
+      </article>
+      <article class="dcard">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration: single particles with their tracked trajectories">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <g fill="#3a4150"><circle cx="30" cy="30" r="2"/><circle cx="70" cy="150" r="2"/><circle cx="120" cy="22" r="2"/><circle cx="160" cy="160" r="2"/><circle cx="210" cy="28" r="2"/><circle cx="290" cy="60" r="2"/><circle cx="270" cy="160" r="2"/><circle cx="48" cy="96" r="2"/><circle cx="232" cy="110" r="2"/><circle cx="300" cy="120" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="180" cy="70" r="2"/></g>
+          <g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <polyline stroke="#ff4d6d" points="40,60 52,52 61,63 74,58 82,72 96,66 104,80 118,76 126,90"/>
+            <polyline stroke="#8d96ff" points="150,130 162,118 158,104 172,98 184,108 196,94 206,100 214,86 230,82"/>
+            <polyline stroke="#5fd0c0" points="250,40 244,54 256,62 248,76 262,86 256,100 270,108 266,124"/>
+          </g>
+          <circle cx="126" cy="90" r="6" fill="#ff4d6d"/><circle cx="230" cy="82" r="6" fill="#8d96ff"/><circle cx="266" cy="124" r="6" fill="#5fd0c0"/>
+        </svg>
+        <div class="dbody"></div>
+      </article>
+      <article class="dcard">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration: an axial CT slice with color-labeled organs and a hover label reading Liver">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <ellipse cx="150" cy="92" rx="118" ry="70" fill="#3a3f48"/>
+          <ellipse cx="150" cy="92" rx="108" ry="61" fill="#262b33"/>
+          <path d="M60 70 Q70 44 120 40 Q150 40 150 62 Q140 90 110 104 Q80 112 66 98 Z" fill="#e07a5f" opacity=".85"/>
+          <path d="M214 60 Q238 62 244 86 Q240 108 222 112 Q210 96 212 74 Z" fill="#8d96ff" opacity=".85"/>
+          <ellipse cx="112" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
+          <ellipse cx="196" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
+          <circle cx="152" cy="132" r="13" fill="#d9dde3"/><circle cx="152" cy="132" r="6" fill="#262b33"/>
+          <circle cx="156" cy="104" r="7" fill="#c9302c" opacity=".9"/>
+          <line x1="96" y1="68" x2="62" y2="24" stroke="#fff" stroke-width="1.2"/>
+          <rect x="18" y="10" width="78" height="24" rx="5" fill="#ffffff"/>
+          <text x="57" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0b0d12">Liver · 肝</text>
+        </svg>
+        <div class="dbody"></div>
+      </article>
+    </div>
+    <p class="dnote">Demos are research prototypes for research and teaching only. They are not medical devices and must not be used for clinical diagnosis, and they may be offline at times.</p>
+  </div>
+</section>
 <section class="band alt" id="publications">
   <div class="wrap">
     <h2>Publications</h2>
@@ -160,7 +228,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <ol class="pubs" id="pubs"></ol>
     <h3 class="sub">Manuscripts in preparation</h3>
     <ol class="pubs" id="prep">
-      <li class="feat">
+      <li class="feat" id="biomedcloud-paper">
         <div class="t">BioMedCloud: An elastic, scalable, and cost-efficient cloud computing framework for biomedical image analysis.</div>
         <div class="a"><b>Yu M</b>. In preparation.</div>
         <div class="plinks"><a href="https://biomedcloud.org/" rel="noopener">Live demo</a><a href="https://github.com/BioMedCloud" rel="noopener">Code</a><span>The demo is for research use only, not for clinical diagnosis.</span></div>
@@ -347,7 +415,23 @@ const honors=[
  "Third Prize, Provincial Computer Competition"
 ];
 
-const $=id=>document.getElementById(id);
+// Demo cards: fill in url when a demo goes live
+const demos=[
+ {name:"BioMedCloud",sub:"Elastic cloud computing for biomedical image analysis",status:"Live",url:"https://biomedcloud.org/",code:"https://github.com/BioMedCloud",more:["Architecture","#biomedcloud-paper"],
+  text:"Runs SMLM localization, diabetic retinopathy grading and CT spleen segmentation from a browser. Each job goes to the instance type benchmarked for its algorithm and input size.",
+  tags:["AWS Batch","Lambda","FastAPI","React"]},
+ {name:"SPTCloud",sub:"Cloud workflows for single-particle tracking with SPTnet",status:"Coming soon",url:null,code:null,
+  text:"Turns scientific parameters set in the browser into cloud jobs for data simulation, SPTnet training and inference, with runtime monitoring and trajectory visualization.",
+  tags:["SPTnet","Docker","Elastic compute"]},
+ {name:"AI-Assisted Radiology Atlas",sub:"Interactive cross-sectional anatomy for teaching",status:"Coming soon",url:null,code:null,
+  text:"AI pre-labels anatomy on CT and MRI and a radiologist refines it. Learners scroll slices like in PACS, hover to name structures in English and Chinese, and quiz themselves.",
+  tags:["TotalSegmentator","MONAI Label","Web viewer"]}
+];
+document.querySelectorAll('#demos .dbody').forEach((el,i)=>{const d=demos[i];el.innerHTML=
+ `<div class="dtop"><h3>${d.name}</h3><span class="pill${d.url?' live':''}">${d.status}</span></div><p class="sub">${d.sub}</p><p>${d.text}</p>`+
+ `<div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join('')}</div>`+
+ `<div class="dlinks">${d.url?`<a class="main" href="${d.url}" rel="noopener">Open demo</a>`:`<span>Demo coming soon</span>`}${d.code?`<a href="${d.code}" rel="noopener">Code</a>`:''}${d.more?`<a href="${d.more[1]}" data-arch>${d.more[0]}</a>`:''}</div>`});
+document.querySelectorAll('[data-arch]').forEach(a=>a.addEventListener('click',()=>{const x=document.querySelector('#biomedcloud-paper details');if(x)x.open=true}));const $=id=>document.getElementById(id);
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
 $('projects').innerHTML=projects.map(p=>p.lead
  ?`<article class="card lead"><div><h3>${p.t}</h3><p class="meta">${p.w}<br>${p.d}</p></div><ul>${li(p.b)}</ul></article>`
