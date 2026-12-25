@@ -53,6 +53,3 @@
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 
-details.arch > summary { list-style: none; }
-details.arch > summary::-webkit-details-marker { display: none; }
-details.arch[open] .chev { transform: rotate(90deg); }

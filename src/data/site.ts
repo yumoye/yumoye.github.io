@@ -58,7 +58,7 @@ export const projects = [
 export const demos = [
   {
     kind: 'biomedcloud', name: 'BioMedCloud', sub: 'Elastic cloud computing for biomedical image analysis',
-    url: 'https://biomedcloud.org/', code: 'https://github.com/BioMedCloud', more: { label: 'Architecture', href: '#biomedcloud-paper' },
+    url: 'https://biomedcloud.org/', code: 'https://github.com/BioMedCloud',
     text: 'Runs SMLM localization, diabetic retinopathy grading and CT spleen segmentation from a browser. Each job goes to the instance type benchmarked for its algorithm and input size.',
     tags: ['AWS Batch', 'Lambda', 'FastAPI', 'React'],
   },

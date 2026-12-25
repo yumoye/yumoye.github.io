@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArchDiagram from '../components/ArchDiagram.astro';
 import DemoArt from '../components/DemoArt.astro';
 import {
   profile, gallery, projects, demos, publications, featuredManuscript, manuscripts,
@@ -130,7 +129,6 @@ const rest = projects.filter((p) => !p.lead);
                   {d.url ? <a class="btn btn-primary text-paper" href={d.url} rel="noopener">Open demo <span aria-hidden="true">→</span></a>
                          : <span class="btn border-dashed text-mute">Demo coming soon</span>}
                   {d.code && <a class="btn" href={d.code} rel="noopener">Code</a>}
-                  {d.more && <a class="btn" href={d.more.href} data-arch>{d.more.label}</a>}
                 </div>
               </div>
             </article>
@@ -164,18 +162,9 @@ const rest = projects.filter((p) => !p.lead);
           <div>
             <h3 class="kicker">Manuscripts in preparation</h3>
             <ol class="mt-2 divide-y divide-line">
-              <li id="biomedcloud-paper" class="reveal py-3">
+              <li class="reveal py-3">
                 <p class="font-serif text-[17px] leading-snug">{featuredManuscript.title}</p>
                 <p class="mt-1 text-[14px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
-                <details class="arch">
-                  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] font-medium text-accent">
-                    <span class="chev transition">›</span> Architecture diagram
-                  </summary>
-                  <div class="mt-2 rounded-2xl bg-night p-4 sm:p-6">
-                    <div class="overflow-x-auto"><ArchDiagram /></div>
-                    <p class="mt-3 max-w-[80ch] text-[14px] text-white/60">How a job runs. The browser uploads images to S3 and creates a task. The backend asks a Lambda function to submit it, and the function sends the job to the instance type benchmarked for that algorithm and input size (highlighted). The algorithm's container reads its input from S3 and writes the results back for the browser to show and download.</p>
-                  </div>
-                </details>
               </li>
               {manuscripts.map((t) => (
                 <li class="reveal py-3">
@@ -189,10 +178,10 @@ const rest = projects.filter((p) => !p.lead);
           <div>
             <h3 class="kicker">Patents</h3>
             <ol class="mt-2 divide-y divide-line">
-              {patents.map(([t, n, y]) => (
+              {patents.map(([t, n]) => (
                 <li class="grid gap-0.5 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
                   <p class="text-[14px] leading-snug">{t}</p>
-                  <span class="text-[13px] tabular-nums text-mute">{n} · {y}</span>
+                  <span class="text-[13px] tabular-nums text-mute">{n}</span>
                 </li>
               ))}
             </ol>
