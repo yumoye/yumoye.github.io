@@ -58,21 +58,15 @@ export const projects = [
 export const demos = [
   {
     kind: 'biomedcloud', name: 'BioMedCloud', sub: 'Elastic cloud computing for biomedical image analysis',
-    url: 'https://biomedcloud.org/', code: 'https://github.com/BioMedCloud',
-    text: 'Runs SMLM localization, diabetic retinopathy grading and CT spleen segmentation from a browser. Each job goes to the instance type benchmarked for its algorithm and input size.',
-    tags: ['AWS Batch', 'Lambda', 'FastAPI', 'React'],
+    url: 'https://biomedcloud.org/',
   },
   {
     kind: 'sptcloud', name: 'SPTCloud', sub: 'Cloud workflows for single-particle tracking with SPTnet',
-    url: null, code: null,
-    text: 'Turns scientific parameters set in the browser into cloud jobs for data simulation, SPTnet training and inference, with runtime monitoring and trajectory visualization.',
-    tags: ['SPTnet', 'Docker', 'Elastic compute'],
+    url: null,
   },
   {
     kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'Interactive cross-sectional anatomy for teaching',
-    url: null, code: null,
-    text: 'AI pre-labels anatomy on CT and MRI and a radiologist refines it. Learners scroll slices like in PACS, hover to name structures in English and Chinese, and quiz themselves.',
-    tags: ['TotalSegmentator', 'MONAI Label', 'Web viewer'],
+    url: null,
   },
 ];
 
@@ -108,16 +102,11 @@ export const patents = [
 ];
 
 export const experience = [
-  { when: 'Jul 2020 – Aug 2024', role: 'Product lead & engineer, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai',
-    points: ['Led hospital-wide clinical systems and integrated multi-vendor platforms (GE, Philips, Siemens).', 'Project lead for pharmacy, infusion-center and Phase I–III clinical-trial (GCP) systems, and for PACS and reporting systems in ultrasound, nuclear medicine, ECG and endoscopy.', 'Hospital information system modernization and ESB high-availability architecture; compliant patient-data management for clinical research.'] },
-  { when: 'May – Oct 2019', role: 'AI product developer & product manager', org: 'Tencent AI Lab, Healthcare, Shenzhen',
-    points: ['Algorithm development and product iteration for the AIMIS medical imaging platform; deployed fundus screening products to primary hospitals.'] },
-  { when: 'Sep 2017 – Jul 2018', role: 'Medical system developer', org: 'Jiangsu Zhongkang Software Co., Nantong',
-    points: ['Chronic disease management system and a community diabetes prevention platform.'] },
-  { when: 'Jul 2014 – Mar 2017', role: 'Radiologist and Chinese herbal pharmacist', org: "Bozhou People's Hospital, Bozhou",
-    points: ['Image interpretation and diagnostic reporting; hands-on experience with hospital imaging workflows.'] },
-  { when: 'Dec 2012 – Dec 2013', role: 'Clinical training in radiology', org: 'First Affiliated Hospital of USTC, Hefei',
-    points: ['Supervised radiology rotations, image interpretation and diagnostic workflow.'] },
+  { when: 'Jul 2020 – Aug 2024', role: 'Product lead & engineer, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai' },
+  { when: 'May – Oct 2019', role: 'AI product developer & product manager', org: 'Tencent AI Lab, Healthcare, Shenzhen' },
+  { when: 'Sep 2017 – Jul 2018', role: 'Medical system developer', org: 'Jiangsu Zhongkang Software Co., Nantong' },
+  { when: 'Jul 2014 – Mar 2017', role: 'Radiologist and Chinese herbal pharmacist', org: "Bozhou People's Hospital, Bozhou" },
+  { when: 'Dec 2012 – Dec 2013', role: 'Clinical training in radiology', org: 'First Affiliated Hospital of USTC, Hefei' },
 ];
 
 export const education = [

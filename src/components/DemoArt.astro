@@ -2,19 +2,11 @@
 const { kind } = Astro.props;
 ---
 {kind === 'biomedcloud' && (
-<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: a browser sending a job to one of three cloud instance types">
-          <rect width="320" height="180" fill="#0b0d12"/>
-          <rect x="22" y="56" width="96" height="68" rx="8" fill="#141922" stroke="#3a4150"/>
-          <rect x="22" y="56" width="96" height="14" rx="7" fill="#262d38"/>
-          <circle cx="32" cy="63" r="2.5" fill="#ff4d6d"/><circle cx="41" cy="63" r="2.5" fill="#9aa3b1"/><circle cx="50" cy="63" r="2.5" fill="#9aa3b1"/>
-          <rect x="34" y="80" width="40" height="34" rx="3" fill="#2a3140"/><rect x="80" y="82" width="28" height="5" rx="2" fill="#3a4150"/><rect x="80" y="93" width="22" height="5" rx="2" fill="#3a4150"/><rect x="80" y="104" width="26" height="5" rx="2" fill="#3a4150"/>
-          <line x1="126" y1="90" x2="186" y2="56" stroke="#ff4d6d" stroke-width="2"/><polygon points="190,54 180,54 185,61" fill="#ff4d6d"/>
-          <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
-            <rect x="196" y="40" width="102" height="30" rx="6" fill="#2a1219" stroke="#ff4d6d" stroke-width="1.5"/><text x="210" y="60" fill="#fff">CPU · c7i</text>
-            <rect x="196" y="78" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="98" fill="#c3c9d3">CPU · r7i</text>
-            <rect x="196" y="116" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="136" fill="#c3c9d3">GPU · g5</text>
-          </g>
-        </svg>
+<div class="relative flex aspect-[16/9] w-full flex-col items-center justify-center gap-3 overflow-hidden bg-white" role="img" aria-label="BioMedCloud logo">
+  <div aria-hidden="true" class="absolute inset-0" style="background: radial-gradient(60% 70% at 20% 20%, #e3f0ff 0%, transparent 70%), radial-gradient(55% 75% at 85% 60%, #ece8ff 0%, transparent 70%), #fbfcff;"></div>
+  <img src="/img/biomedcloud-logo.svg" alt="" class="relative w-[72%]" loading="lazy" />
+  <p class="relative text-[12px] tracking-wide text-[#0b2a5b]/70">Cloud Computing Platform for Biomedical Image Analysis</p>
+</div>
 )}
 {kind === 'sptcloud' && (
 <svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: single particles with their tracked trajectories">
