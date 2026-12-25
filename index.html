@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moye Yu</title>
-<meta name="claude:search" content="Academic personal website of a physician and biomedical engineering Ph.D. student working on AI for medical imaging. It shows a portrait photo, a short bio, a gallery of mammography, breast MRI, CT and fundus images, research projects, a live demo of a cloud image-analysis platform, publications, patents, experience, education and honors on a white page with a dark image band. Also known as an academic homepage, researcher profile or online CV.">
+<meta name="claude:search" content="Academic personal website of a physician and biomedical engineering Ph.D. student working on AI for medical imaging. It shows a portrait photo, a short bio, a gallery of mammography, breast MRI, CT and fundus images, research projects, a live demo of a cloud image-analysis platform with an architecture diagram, publications, patents, experience, education and honors on a white page with a dark image band. Also known as an academic homepage, researcher profile or online CV.">
 <meta name="description" content="Moye Yu — physician and Ph.D. student in Biomedical Engineering at Purdue University, working on AI for medical imaging and cloud-native imaging platforms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,12 +105,11 @@ h3.sub:first-of-type{margin-top:0}
 .sub2{font-size:14px;font-weight:600;color:#9aa3b1;margin:20px 0 8px!important}
 .algos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .algos li{padding:10px 14px;background:#141922;border:1px solid #262d38;border-radius:10px}
-.algos b,.flow b{display:block;color:#fff}
-.flow{list-style:none;margin:0;padding:0;counter-reset:s}
-.flow li{counter-increment:s;position:relative;padding:0 0 18px 46px;color:#c3c9d3}
-.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#141922;border:1px solid #ff4d6d;color:#ff4d6d;font-weight:600;display:grid;place-items:center;font-size:14px}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:1px;background:#3a4150}
-.demo .tags span{background:#141922;color:#c3c9d3}
+.algos b{display:block;color:#fff}
+.arch{grid-column:1/-1;margin:8px 0 0;border-top:1px solid #262d38;padding-top:24px}
+.arch-scroll{overflow-x:auto}
+.arch svg{display:block;width:100%;min-width:720px;height:auto}
+.arch figcaption{font-size:14px;color:#9aa3b1;margin-top:12px;max-width:80ch}.demo .tags span{background:#141922;color:#c3c9d3}
 .note{font-size:14px;color:#9aa3b1;margin-top:18px!important}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -164,35 +163,97 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>Demo</h2>
     <article class="demo">
-      <div class="demo-main">
+      <div>
         <span class="badge">Live demo · research prototype</span>
         <h3>BioMedCloud</h3>
         <p>A cloud computing platform that runs biomedical image-analysis algorithms on demand, from a web browser, without local installation or GPUs.</p>
-        <p class="sub2">Algorithms available in the demo</p>
-        <ul class="algos">
-          <li><b>Super-resolution microscopy</b>2D Gaussian single-molecule localization (SMLM)</li>
-          <li><b>Fundus imaging</b>ResNet-50 diabetic retinopathy grading</li>
-          <li><b>CT</b>Spleen segmentation with TotalSegmentator</li>
-        </ul>
         <div class="links">
           <a class="main" href="https://biomedcloud.org/" rel="noopener">Open the demo</a>
           <a href="https://github.com/BioMedCloud" rel="noopener">Source code on GitHub</a>
         </div>
         <p class="note">This is a demonstration for research use only. It is not a medical device and must not be used for clinical diagnosis. The demo may be offline or reset at times.</p>
       </div>
-      <div class="demo-side">
-        <p class="sub2">How it works</p>
-        <ol class="flow">
-          <li><b>Upload</b>Images are stored in Amazon S3</li>
-          <li><b>Submit</b>The FastAPI backend starts the job through AWS Lambda</li>
-          <li><b>Compute</b>The algorithm runs in its Docker container on AWS Batch</li>
-          <li><b>Review</b>Results are shown and downloaded in the browser</li>
-        </ol>
-        <p class="sub2">Built with</p>
-        <div class="tags"><span>React · Umi · Ant Design Pro</span><span>FastAPI</span><span>MySQL · Redis</span><span>AWS S3 · Lambda · Batch</span><span>Docker</span></div>
+      <div>
+        <p class="sub2">Algorithms available in the demo</p>
+        <ul class="algos">
+          <li><b>Super-resolution microscopy</b>2D Gaussian single-molecule localization (SMLM)</li>
+          <li><b>Fundus imaging</b>ResNet-50 diabetic retinopathy grading</li>
+          <li><b>CT</b>Spleen segmentation with TotalSegmentator</li>
+        </ul>
       </div>
-    </article>
-  </div>
+      <figure class="arch">
+        <div class="arch-scroll">
+        <svg viewBox="0 0 1120 470" role="img" aria-label="BioMedCloud architecture: the browser uploads images to Amazon S3 and creates a task in the FastAPI backend; the backend invokes an AWS Lambda function that sends the job to the AWS Batch queue chosen by algorithm and input size; the algorithm's Docker container reads input from S3 and writes results back." font-family="Inter,system-ui,sans-serif">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c3c9d3"/></marker>
+            <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4d6d"/></marker>
+          </defs>
+          <g fill="#141922" stroke="#3a4150" stroke-width="1.5">
+            <rect x="20" y="60" width="180" height="90" rx="10"/>
+            <rect x="270" y="60" width="190" height="90" rx="10"/>
+            <rect x="270" y="190" width="88" height="44" rx="8"/>
+            <rect x="372" y="190" width="88" height="44" rx="8"/>
+            <rect x="560" y="250" width="170" height="50" rx="8"/>
+            <rect x="20" y="390" width="1080" height="60" rx="10"/>
+            <rect x="820" y="140" width="260" height="60" rx="8"/>
+            <rect x="820" y="215" width="260" height="60" rx="8"/>
+          </g>
+          <rect x="530" y="60" width="200" height="90" rx="10" fill="#141922" stroke="#ff4d6d" stroke-width="2"/>
+          <rect x="800" y="20" width="300" height="300" rx="12" fill="none" stroke="#3a4150" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <rect x="820" y="65" width="260" height="60" rx="8" fill="#2a1219" stroke="#ff4d6d" stroke-width="2"/>
+
+          <g fill="#ffffff" font-size="15" font-weight="600">
+            <text x="110" y="98" text-anchor="middle">Web browser</text>
+            <text x="365" y="98" text-anchor="middle">FastAPI backend</text>
+            <text x="630" y="92" text-anchor="middle">AWS Lambda</text>
+            <text x="950" y="45" text-anchor="middle">AWS Batch</text>
+            <text x="645" y="281" text-anchor="middle">Amazon ECR</text>
+            <text x="560" y="417" text-anchor="middle">Amazon S3</text>
+            <text x="840" y="91">CPU queue · c7i</text>
+            <text x="840" y="166">CPU queue · r7i</text>
+            <text x="840" y="241">GPU queue · g5 / g6</text>
+          </g>
+          <g fill="#9aa3b1" font-size="12.5">
+            <text x="110" y="120" text-anchor="middle">React · Ant Design Pro</text>
+            <text x="365" y="120" text-anchor="middle">tasks · users · logins</text>
+            <text x="314" y="217" text-anchor="middle">MySQL</text>
+            <text x="416" y="217" text-anchor="middle">Redis</text>
+            <text x="630" y="114" text-anchor="middle">picks the queue by</text>
+            <text x="630" y="131" text-anchor="middle">algorithm + input size</text>
+            <text x="840" y="111">Docker · algorithm image</text>
+            <text x="840" y="186">Docker · algorithm image</text>
+            <text x="840" y="261">Docker · algorithm image</text>
+            <text x="560" y="437" text-anchor="middle">input datasets and results</text>
+            <text x="950" y="305" text-anchor="middle">one compute environment per instance type</text>
+          </g>
+
+          <g stroke="#c3c9d3" stroke-width="1.5" fill="none">
+            <line x1="200" y1="105" x2="268" y2="105" marker-end="url(#ah)"/>
+            <line x1="460" y1="105" x2="528" y2="105" marker-start="url(#ah)" marker-end="url(#ah)"/>
+            <line x1="314" y1="150" x2="314" y2="188" marker-end="url(#ah)"/>
+            <line x1="416" y1="150" x2="416" y2="188" marker-end="url(#ah)"/>
+            <line x1="730" y1="275" x2="798" y2="275" marker-end="url(#ah)"/>
+            <line x1="110" y1="150" x2="110" y2="388" marker-start="url(#ah)" marker-end="url(#ah)"/>
+            <line x1="950" y1="320" x2="950" y2="388" marker-start="url(#ah)" marker-end="url(#ah)"/>
+          </g>
+          <line x1="730" y1="95" x2="818" y2="95" stroke="#ff4d6d" stroke-width="2" marker-end="url(#ahr)"/>
+
+          <g fill="#c3c9d3" font-size="12.5">
+            <text x="234" y="96" text-anchor="middle">create task</text>
+            <text x="494" y="88" text-anchor="middle">submit</text>
+            <text x="494" y="126" text-anchor="middle">status</text><text x="494" y="142" text-anchor="middle">cancel</text>
+            <text x="764" y="266" text-anchor="middle">pull</text>
+            <text x="124" y="262">upload images</text>
+            <text x="124" y="280">download results</text>
+            <text x="964" y="350">read input</text>
+            <text x="964" y="368">write results</text>
+          </g>
+          <text x="774" y="86" text-anchor="middle" fill="#ff4d6d" font-size="12.5" font-weight="600">submit job</text>
+        </svg>
+        </div>
+        <figcaption>How a job runs. The browser uploads images to S3 and creates a task. The backend asks a Lambda function to submit it, and the function sends the job to the instance type benchmarked for that algorithm and input size (highlighted). The algorithm's container reads its input from S3 and writes the results back for the browser to show and download.</figcaption>
+      </figure>
+    </article>  </div>
 </section>
 
 <section class="band alt" id="publications">
