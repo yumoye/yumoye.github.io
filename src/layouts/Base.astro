@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="claude:search" content="Academic personal website of a physician and biomedical engineering Ph.D. student working on AI for medical imaging. It shows a portrait, a short bio, a gallery of mammography, breast MRI, CT and fundus images, research projects, demo cards for three research platforms, publications with an architecture diagram, experience, education and honors, in a clean editorial layout. Also known as an academic homepage, researcher profile or online CV." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // highlight the nav link of the section in view
+      const links = [...document.querySelectorAll('nav a[href^="#"]')];
+      const spy = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) {
+          links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${e.target.id}`));
+        }
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+      // "Architecture" links open the diagram in the publication entry
+      document.querySelectorAll('[data-arch]').forEach((a) => a.addEventListener('click', () => {
+        const d = document.querySelector('#biomedcloud-paper details'); if (d) d.open = true;
+      }));
+    </script>
+  </body>
+</html>

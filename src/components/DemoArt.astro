@@ -1,0 +1,46 @@
+---
+const { kind } = Astro.props;
+---
+{kind === 'biomedcloud' && (
+<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: a browser sending a job to one of three cloud instance types">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <rect x="22" y="56" width="96" height="68" rx="8" fill="#141922" stroke="#3a4150"/>
+          <rect x="22" y="56" width="96" height="14" rx="7" fill="#262d38"/>
+          <circle cx="32" cy="63" r="2.5" fill="#ff4d6d"/><circle cx="41" cy="63" r="2.5" fill="#9aa3b1"/><circle cx="50" cy="63" r="2.5" fill="#9aa3b1"/>
+          <rect x="34" y="80" width="40" height="34" rx="3" fill="#2a3140"/><rect x="80" y="82" width="28" height="5" rx="2" fill="#3a4150"/><rect x="80" y="93" width="22" height="5" rx="2" fill="#3a4150"/><rect x="80" y="104" width="26" height="5" rx="2" fill="#3a4150"/>
+          <line x1="126" y1="90" x2="186" y2="56" stroke="#ff4d6d" stroke-width="2"/><polygon points="190,54 180,54 185,61" fill="#ff4d6d"/>
+          <g font-family="Inter,sans-serif" font-size="12" font-weight="600">
+            <rect x="196" y="40" width="102" height="30" rx="6" fill="#2a1219" stroke="#ff4d6d" stroke-width="1.5"/><text x="210" y="60" fill="#fff">CPU · c7i</text>
+            <rect x="196" y="78" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="98" fill="#c3c9d3">CPU · r7i</text>
+            <rect x="196" y="116" width="102" height="30" rx="6" fill="#141922" stroke="#3a4150"/><text x="210" y="136" fill="#c3c9d3">GPU · g5</text>
+          </g>
+        </svg>
+)}
+{kind === 'sptcloud' && (
+<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: single particles with their tracked trajectories">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <g fill="#3a4150"><circle cx="30" cy="30" r="2"/><circle cx="70" cy="150" r="2"/><circle cx="120" cy="22" r="2"/><circle cx="160" cy="160" r="2"/><circle cx="210" cy="28" r="2"/><circle cx="290" cy="60" r="2"/><circle cx="270" cy="160" r="2"/><circle cx="48" cy="96" r="2"/><circle cx="232" cy="110" r="2"/><circle cx="300" cy="120" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="180" cy="70" r="2"/></g>
+          <g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <polyline stroke="#ff4d6d" points="40,60 52,52 61,63 74,58 82,72 96,66 104,80 118,76 126,90"/>
+            <polyline stroke="#8d96ff" points="150,130 162,118 158,104 172,98 184,108 196,94 206,100 214,86 230,82"/>
+            <polyline stroke="#5fd0c0" points="250,40 244,54 256,62 248,76 262,86 256,100 270,108 266,124"/>
+          </g>
+          <circle cx="126" cy="90" r="6" fill="#ff4d6d"/><circle cx="230" cy="82" r="6" fill="#8d96ff"/><circle cx="266" cy="124" r="6" fill="#5fd0c0"/>
+        </svg>
+)}
+{kind === 'atlas' && (
+<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: an axial CT slice with color-labeled organs and a hover label reading Liver">
+          <rect width="320" height="180" fill="#0b0d12"/>
+          <ellipse cx="150" cy="92" rx="118" ry="70" fill="#3a3f48"/>
+          <ellipse cx="150" cy="92" rx="108" ry="61" fill="#262b33"/>
+          <path d="M60 70 Q70 44 120 40 Q150 40 150 62 Q140 90 110 104 Q80 112 66 98 Z" fill="#e07a5f" opacity=".85"/>
+          <path d="M214 60 Q238 62 244 86 Q240 108 222 112 Q210 96 212 74 Z" fill="#8d96ff" opacity=".85"/>
+          <ellipse cx="112" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
+          <ellipse cx="196" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
+          <circle cx="152" cy="132" r="13" fill="#d9dde3"/><circle cx="152" cy="132" r="6" fill="#262b33"/>
+          <circle cx="156" cy="104" r="7" fill="#c9302c" opacity=".9"/>
+          <line x1="96" y1="68" x2="62" y2="24" stroke="#fff" stroke-width="1.2"/>
+          <rect x="18" y="10" width="78" height="24" rx="5" fill="#ffffff"/>
+          <text x="57" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0b0d12">Liver · 肝</text>
+        </svg>
+)}

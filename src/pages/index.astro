@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import ArchDiagram from '../components/ArchDiagram.astro';
+import DemoArt from '../components/DemoArt.astro';
+import {
+  profile, gallery, projects, demos, publications, featuredManuscript, manuscripts,
+  patents, experience, education, certifications, skills, honors,
+} from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const nav = [
+  ['about', 'About'], ['research', 'Research'], ['demo', 'Demo'],
+  ['publications', 'Publications'], ['experience', 'Experience'], ['education', 'Education'], ['contact', 'Contact'],
+];
+// bold the site owner's name in author lists
+const authors = (s: string) => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
+const lead = projects.find((p) => p.lead)!;
+const rest = projects.filter((p) => !p.lead);
+---
+<Base title="Moye Yu" description="Moye Yu — physician and Ph.D. student in Biomedical Engineering at Purdue University, working on AI for medical imaging and cloud-native imaging platforms.">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
+    <nav aria-label="Sections" class="wrap flex h-16 items-center gap-6">
+      <a href="#about" class="shrink-0 font-serif text-xl font-semibold tracking-tight">Moye Yu</a>
+      <div class="ml-auto flex gap-1 overflow-x-auto [scrollbar-width:none]">
+        {nav.slice(1).map(([id, label]) => (
+          <a href={`#${id}`} class="shrink-0 rounded-full px-3 py-2 text-[15px] text-mute transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
+        ))}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="about" class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_65%)]"></div>
+      <div class="wrap relative grid items-center gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-16">
+        <div class="reveal order-2 md:order-1">
+          <h1 class="font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
+            {profile.name}<span class="text-mute">, {profile.degrees}</span>
+          </h1>
+          <p class="mt-5 text-lg text-mute sm:text-xl">{profile.role}</p>
+          <div class="mt-8 max-w-[62ch] space-y-4 text-[17px] leading-relaxed">
+            {profile.bio.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div class="reveal order-1 md:order-2">
+          <div class="relative mx-auto w-44 sm:w-56 md:w-full">
+            <div aria-hidden="true" class="absolute -inset-3 rounded-[28px] border border-line"></div>
+            <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
+              class="relative aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)]" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imaging gallery -->
+    <section aria-labelledby="g-title" class="bg-night text-white">
+      <div class="wrap py-16 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="g-title" class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Imaging</h2>
+          <p class="max-w-md text-[15px] text-white/60">Modalities I work with, from screening mammography to retinal photography.</p>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {gallery.map((g) => (
+            <figure class="reveal group relative overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+              <img src={`${base}${g.src}`} width="600" height="750" loading="lazy" alt={g.alt}
+                class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12">
+                <b class="block text-base font-semibold">{g.title}</b>
+                <span class="text-[13px] text-white/70">{g.sub}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mt-6 text-[13px] text-white/50">
+          Images from public datasets: CMMD (TCIA) and MAMA-MIA I-SPY2 case, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; Medical Segmentation Decathlon Task09, adapted, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; IDRiD, CC BY 4.0. Research use only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="section bg-mist">
+      <div class="wrap">
+        <h2 class="h-section">Research</h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          <article class="reveal card md:col-span-2 grid gap-8 p-7 sm:p-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+            <div>
+              <span class="chip border-accent/30 text-accent">{lead.tag}</span>
+              <h3 class="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight">{lead.title}</h3>
+              <p class="mt-3 text-[15px] text-mute">{lead.where} · {lead.when}</p>
+            </div>
+            <ul class="space-y-3 text-[16px] leading-relaxed">
+              {lead.points.map((t) => <li class="flex gap-3"><span aria-hidden="true" class="mt-[10px] size-1.5 shrink-0 rounded-full bg-accent"></span>{t}</li>)}
+            </ul>
+          </article>
+          {rest.map((p) => (
+            <article class="reveal card p-7">
+              <h3 class="font-serif text-xl font-semibold leading-snug">{p.title}</h3>
+              <p class="mt-2 text-[14px] text-mute">{p.where} · {p.when}</p>
+              <ul class="mt-4 space-y-2 text-[15px] leading-relaxed">
+                {p.points.map((t) => <li class="flex gap-3"><span aria-hidden="true" class="mt-[9px] size-1.5 shrink-0 rounded-full bg-mute/50"></span>{t}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="section">
+      <div class="wrap">
+        <h2 class="h-section">Demo</h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {demos.map((d) => (
+            <article class="reveal card flex flex-col overflow-hidden">
+              <DemoArt kind={d.kind} />
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-2xl font-medium leading-tight tracking-tight">{d.name}</h3>
+                  {d.url
+                    ? <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-1 text-[13px] font-semibold text-signal"><span class="size-1.5 animate-pulse rounded-full bg-signal"></span>Live</span>
+                    : <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
+                </div>
+                <p class="mt-1 text-[15px] text-mute">{d.sub}</p>
+                <p class="mt-4 text-[15px] leading-relaxed">{d.text}</p>
+                <div class="mt-auto flex flex-wrap gap-2 pt-5">{d.tags.map((t) => <span class="chip">{t}</span>)}</div>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {d.url ? <a class="btn btn-primary text-paper" href={d.url} rel="noopener">Open demo <span aria-hidden="true">→</span></a>
+                         : <span class="btn border-dashed text-mute">Demo coming soon</span>}
+                  {d.code && <a class="btn" href={d.code} rel="noopener">Code</a>}
+                  {d.more && <a class="btn" href={d.more.href} data-arch>{d.more.label}</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 max-w-[90ch] text-[14px] text-mute">Demos are research prototypes for research and teaching only. They are not medical devices and must not be used for clinical diagnosis, and they may be offline at times.</p>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="section bg-mist">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div><h2 class="h-section lg:sticky lg:top-28">Publications</h2></div>
+        <div class="space-y-14">
+          <div>
+            <h3 class="kicker">Peer-reviewed</h3>
+            <ol class="mt-2 divide-y divide-line">
+              {publications.map((p) => (
+                <li class="reveal grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                  <div>
+                    <p class="font-serif text-[19px] leading-snug">{p.title}</p>
+                    <p class="mt-1.5 text-[15px] text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)}</p>
+                    <p class="mt-0.5 text-[15px] italic text-mute">{p.venue}</p>
+                  </div>
+                  <span class="text-[14px] tabular-nums text-mute sm:pt-1">{p.year}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="kicker">Manuscripts in preparation</h3>
+            <ol class="mt-2 divide-y divide-line">
+              <li id="biomedcloud-paper" class="reveal py-5">
+                <p class="font-serif text-[19px] leading-snug">{featuredManuscript.title}</p>
+                <p class="mt-1.5 text-[15px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
+                <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
+                  <a class="font-medium text-accent hover:underline" href={featuredManuscript.demo} rel="noopener">Live demo</a>
+                  <a class="font-medium text-accent hover:underline" href={featuredManuscript.code} rel="noopener">Code</a>
+                </div>
+                <details class="arch mt-3">
+                  <summary class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[15px] font-medium text-accent">
+                    <span class="chev transition">›</span> Architecture diagram
+                  </summary>
+                  <div class="mt-2 rounded-2xl bg-night p-4 sm:p-6">
+                    <div class="overflow-x-auto"><ArchDiagram /></div>
+                    <p class="mt-3 max-w-[80ch] text-[14px] text-white/60">How a job runs. The browser uploads images to S3 and creates a task. The backend asks a Lambda function to submit it, and the function sends the job to the instance type benchmarked for that algorithm and input size (highlighted). The algorithm's container reads its input from S3 and writes the results back for the browser to show and download.</p>
+                  </div>
+                </details>
+              </li>
+              {manuscripts.map((t) => (
+                <li class="reveal py-5">
+                  <p class="font-serif text-[19px] leading-snug">{t}</p>
+                  <p class="mt-1.5 text-[15px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="kicker">Patents (China)</h3>
+            <ol class="mt-2 divide-y divide-line">
+              {patents.map(([t, n, y]) => (
+                <li class="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                  <p class="text-[16px] leading-snug">{t}</p>
+                  <span class="text-[14px] tabular-nums text-mute">{n} · {y}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div><h2 class="h-section lg:sticky lg:top-28">Experience</h2></div>
+        <ol class="relative border-l border-line">
+          {experience.map((j) => (
+            <li class="reveal relative pb-12 pl-8 last:pb-0">
+              <span aria-hidden="true" class="absolute -left-[6.5px] top-2 size-3 rounded-full border-2 border-paper bg-accent ring-1 ring-line"></span>
+              <p class="text-[14px] tabular-nums text-mute">{j.when}</p>
+              <h3 class="mt-1 text-[19px] font-semibold leading-snug">{j.role}</h3>
+              <p class="text-[15px] text-mute">{j.org}</p>
+              <ul class="mt-3 space-y-2 text-[15px] leading-relaxed">
+                {j.points.map((t) => <li>{t}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Education, skills, honors -->
+    <section id="education" class="section bg-mist">
+      <div class="wrap grid gap-14 lg:grid-cols-3">
+        <div>
+          <h2 class="h-section">Education</h2>
+          <ul class="mt-8 divide-y divide-line">
+            {education.map(([d, s, w]) => (
+              <li class="py-4"><p class="font-semibold">{d}</p><p class="text-[15px] text-mute">{s}</p><p class="text-[14px] tabular-nums text-mute">{w}</p></li>
+            ))}
+          </ul>
+          <h3 class="kicker mt-10">Certification</h3>
+          <ul class="mt-2 space-y-2 text-[15px]">{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div>
+          <h2 class="h-section">Skills</h2>
+          <dl class="mt-8 space-y-5">
+            {skills.map(([k, v]) => <div><dt class="font-semibold">{k}</dt><dd class="mt-1 text-[15px] leading-relaxed text-mute">{v}</dd></div>)}
+          </dl>
+        </div>
+        <div>
+          <h2 class="h-section">Honors</h2>
+          <ul class="mt-8 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact -->
+  <footer id="contact" class="bg-night text-white">
+    <div class="wrap grid gap-10 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <div>
+        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-6xl">Get in touch</h2>
+        <p class="mt-4 max-w-xl text-white/60">{profile.address}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn border-white bg-white text-night hover:opacity-90" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a class="btn border-white/25 text-white hover:border-white" href={profile.linkedin} rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="wrap border-t border-white/10 py-6 text-[13px] text-white/40">© {new Date().getFullYear()} Moye Yu</div>
+  </footer>
+</Base>
