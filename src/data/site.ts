@@ -84,7 +84,6 @@ export const publications = [
 
 export const featuredManuscript = {
   title: 'BioMedCloud: An elastic, scalable, and cost-efficient cloud computing framework for biomedical image analysis.',
-  demo: 'https://biomedcloud.org/', code: 'https://github.com/BioMedCloud',
 };
 
 export const manuscripts = [
