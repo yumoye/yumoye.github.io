@@ -10,7 +10,7 @@ import {
 const base = import.meta.env.BASE_URL;
 const nav = [
   ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
-  ['experience', 'Experience'], ['publications', 'Publications'], ['patents', 'Patents'], ['education', 'Education'], ['contact', 'Contact'],
+  ['experience', 'Experience'], ['publications', 'Publications & Patents'], ['education', 'Education'], ['contact', 'Contact'],
 ];
 // bold the site owner's name in author lists
 const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
@@ -184,7 +184,7 @@ const rest = projects.filter((p) => !p.lead);
     <!-- Publications: each category opens on hover (tap or keyboard on touch devices) -->
     <section id="publications" class="section">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <h2 class="h-section">Publications</h2>
+        <h2 class="h-section">Publications &amp; Patents</h2>
         <div data-fold-group class="border-t border-ink/80">
           {pubThemes.map((g) => (
             <div class="fold reveal border-b border-line">
@@ -209,28 +209,28 @@ const rest = projects.filter((p) => !p.lead);
               </div></div>
             </div>
           ))}
+            <div class="fold reveal border-b border-line">
+              <button type="button" class="fold-head flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-[24px] font-medium leading-snug tracking-tight text-ink transition-colors duration-300 hover:text-accent">
+                Patents
+                <svg class="chev size-5 shrink-0 text-mute transition-transform duration-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="fold-body"><div>
+                <ol class="grid gap-x-10 pb-5 sm:grid-cols-2">
+                  {patents.map(([t, n]) => (
+                    <li class="border-t border-line py-2.5">
+                      <p class="font-serif text-[16px] leading-snug">{t}</p>
+                      <p class="mt-0.5 text-[13px] tabular-nums text-mute">{n}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div></div>
+            </div>
         </div>
       </div>
     </section>
 
-    <!-- Patents -->
-    <section id="patents" class="section bg-mist">
-      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <h2 class="h-section">Patents</h2>
-        <ol class="grid gap-x-10 border-t border-ink/80 sm:grid-cols-2">
-          {patents.map(([t, n]) => (
-            <li class="reveal border-b border-line py-3">
-              <p class="text-[15px] leading-snug">{t}</p>
-              <p class="mt-0.5 text-[13px] tabular-nums text-mute">{n}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-
     <!-- Education -->
-    <section id="education" class="section">
+    <section id="education" class="section bg-mist">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <h2 class="h-section">Education</h2>
         <!-- trajectory axis: oldest degree on the left, current one highlighted -->
