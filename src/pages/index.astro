@@ -90,18 +90,11 @@ const rest = projects.filter((p) => !p.lead);
             <Tag class="reveal card group flex flex-col overflow-hidden" {...(d.url ? { href: d.url, target: '_blank', rel: 'noopener', 'aria-label': `${d.name}: open the website in a new tab` } : {})}>
               <div class="relative overflow-hidden">
                 <div class="card-art"><DemoArt kind={d.kind} /></div>
-                {d.url && (
-                  <span aria-hidden="true" class="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/90 text-ink shadow-sm ring-1 ring-black/5 backdrop-blur transition duration-500 group-hover:scale-110 group-hover:bg-white">
-                    <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5" /></svg>
-                  </span>
-                )}
               </div>
               <div class="flex flex-1 flex-col px-6 py-5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="font-serif text-2xl font-bold leading-tight tracking-tight">{d.name}</h3>
-                  {d.url
-                    ? <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-1 text-[13px] font-semibold text-signal"><span class="size-1.5 animate-pulse rounded-full bg-signal"></span>Live</span>
-                    : <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
+                  {!d.url && <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
                 </div>
                 <p class="mt-2 text-[15px] leading-relaxed text-mute">{d.sub}</p>
                 {d.url && (
