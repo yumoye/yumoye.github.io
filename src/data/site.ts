@@ -121,7 +121,7 @@ export const patents = [
 ];
 
 export const experience = [
-  { when: 'Jul 2020 – Aug 2024', role: 'Product lead & engineer, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai' },
+  { when: 'Jul 2020 – Aug 2024', role: 'Product lead, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai' },
   { when: 'May – Oct 2019', role: 'AI product developer & product manager', org: 'Tencent AI Lab, Healthcare, Shenzhen' },
   { when: 'Sep 2017 – Jul 2018', role: 'Medical system developer', org: 'Jiangsu Zhongkang Software Co., Nantong' },
   { when: 'Jul 2014 – Mar 2017', role: 'Radiologist and Chinese herbal pharmacist', org: "Bozhou People's Hospital, Bozhou" },
@@ -132,7 +132,7 @@ export const education = ['Ph.D., Biomedical Engineering', 'M.S., Medical Inform
 
 // Ordered by emphasis: imaging AI first, then the cloud work, then clinical systems, then tools.
 export const skills: [string, string[]][] = [
-  ['Medical imaging AI', ['Classification', 'Detection', 'Segmentation', 'Quantitative imaging', 'Radiology & fundus']],
+  ['Medical imaging AI', ['Disease classification', 'Lesion detection', 'Organ & tumor segmentation', 'Generative data augmentation', 'CT · MRI · Mammography · Fundus']],
   ['Cloud computing', ['AWS', 'Docker', 'Kubernetes', 'Containerized AI workflows']],
   ['Clinical informatics', ['PACS', 'HIS / EHR', 'Clinical-trial systems']],
   ['Programming', ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'SQL', 'Linux', 'Git']],
