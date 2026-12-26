@@ -88,7 +88,7 @@ export const demos = [
   },
   {
     kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'AI-labeled, radiologist-refined CT and MRI anatomy for teaching.',
-    url: null,
+    url: 'https://atlas.biomedcloud.org/',
   },
 ];
 
