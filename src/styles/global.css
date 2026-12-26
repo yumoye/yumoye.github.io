@@ -73,6 +73,12 @@
 }
 .js .reveal.in { opacity: 1; transform: none; }
 
-/* Collapsible publication categories */
-.fold summary::-webkit-details-marker { display: none; }
-.fold[open] .chev { transform: rotate(180deg); }
+/* Publication categories: open on hover. Without JS everything stays open. */
+.js .fold-body {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .55s var(--ease-soft), opacity .4s ease;
+}
+.js .fold-body > div { overflow: hidden; }
+.js .fold.open .fold-body { grid-template-rows: 1fr; opacity: 1; }
+.fold.open .chev { transform: rotate(180deg); }
+.fold.open .fold-head { color: var(--color-accent); }

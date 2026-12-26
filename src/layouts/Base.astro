@@ -35,6 +35,24 @@ const base = import.meta.env.BASE_URL;
         }
       }, { rootMargin: '-45% 0px -50% 0px' });
       links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+
+      // publication categories: a mouse opens one on hover (one at a time, all close when the
+      // pointer leaves the list); touch and keyboard users toggle with a tap or Enter
+      document.querySelectorAll('[data-fold-group]').forEach((group) => {
+        const folds = [...group.querySelectorAll('.fold')];
+        const show = (f) => folds.forEach((o) => {
+          o.classList.toggle('open', o === f);
+          o.querySelector('.fold-head').setAttribute('aria-expanded', String(o === f));
+        });
+        folds.forEach((f) => {
+          f.querySelector('.fold-head').setAttribute('aria-expanded', 'false');
+          f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(f); });
+          f.querySelector('.fold-head').addEventListener('click', (e) => {
+            if (e.detail === 0 || matchMedia('(hover: none)').matches) show(f.classList.contains('open') ? null : f);
+          });
+        });
+        group.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(null); });
+      });
     </script>
   </body>
 </html>

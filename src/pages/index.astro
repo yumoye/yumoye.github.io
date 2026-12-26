@@ -10,7 +10,7 @@ import {
 const base = import.meta.env.BASE_URL;
 const nav = [
   ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
-  ['experience', 'Experience'], ['publications', 'Publications'], ['education', 'Education'], ['contact', 'Contact'],
+  ['experience', 'Experience'], ['publications', 'Publications'], ['patents', 'Patents'], ['education', 'Education'], ['contact', 'Contact'],
 ];
 // bold the site owner's name in author lists
 const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
@@ -181,25 +181,19 @@ const rest = projects.filter((p) => !p.lead);
       </div>
     </section>
 
-    <!-- Publications: each category collapsed until clicked -->
+    <!-- Publications: each category opens on hover (tap or keyboard on touch devices) -->
     <section id="publications" class="section">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <h2 class="h-section">Publications</h2>
-        <div class="border-t border-ink/80">
-          {[...pubThemes.map((g) => ({ title: g.theme, items: g.items, patents: false })), { title: 'Patents', items: [], patents: true }].map((g) => (
-            <details class="fold reveal border-b border-line">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink transition hover:text-accent">
-                {g.title}
-                <svg class="chev size-4 shrink-0 text-mute transition-transform duration-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </summary>
-              {g.patents ? (
-                <ol class="grid gap-x-8 pb-4 sm:grid-cols-2">
-                  {patents.map(([t, n]) => (
-                    <li class="border-t border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
-                  ))}
-                </ol>
-              ) : (
-                <ol class="pb-4">
+        <div data-fold-group class="border-t border-ink/80">
+          {pubThemes.map((g) => (
+            <div class="fold reveal border-b border-line">
+              <button type="button" class="fold-head flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-[24px] font-medium leading-snug tracking-tight text-ink transition-colors duration-300 hover:text-accent">
+                {g.theme}
+                <svg class="chev size-5 shrink-0 text-mute transition-transform duration-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="fold-body"><div>
+                <ol class="pb-5">
                   {g.items.map((p) => (
                     <li class="grid gap-x-6 border-t border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
                       <div>
@@ -212,16 +206,31 @@ const rest = projects.filter((p) => !p.lead);
                     </li>
                   ))}
                 </ol>
-              )}
-            </details>
+              </div></div>
+            </div>
           ))}
         </div>
       </div>
     </section>
 
+    <!-- Patents -->
+    <section id="patents" class="section bg-mist">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <h2 class="h-section">Patents</h2>
+        <ol class="grid gap-x-10 border-t border-ink/80 sm:grid-cols-2">
+          {patents.map(([t, n]) => (
+            <li class="reveal border-b border-line py-3">
+              <p class="text-[15px] leading-snug">{t}</p>
+              <p class="mt-0.5 text-[13px] tabular-nums text-mute">{n}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
 
     <!-- Education -->
-    <section id="education" class="section bg-mist">
+    <section id="education" class="section">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <h2 class="h-section">Education</h2>
         <!-- trajectory axis: oldest degree on the left, current one highlighted -->
