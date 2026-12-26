@@ -9,9 +9,9 @@ export const profile = {
   // Social links shown as icons in the footer; an icon appears only once its URL is filled in.
   social: {
     scholar: null as string | null,   // Google Scholar profile URL
-    x: null as string | null,         // Twitter / X profile URL
-    instagram: null as string | null,
-    youtube: null as string | null,
+    x: 'https://x.com/yumoye166' as string | null,         // Twitter / X profile URL
+    instagram: 'https://www.instagram.com/moye.yu/' as string | null,
+    youtube: 'https://www.youtube.com/@MoyeWater' as string | null,
   },
   address: 'Weldon School of Biomedical Engineering, Purdue University, West Lafayette, IN',
   bio: [
