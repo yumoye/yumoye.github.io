@@ -10,23 +10,16 @@ const { kind } = Astro.props;
 {kind === 'sptcloud' && (
 <div class="relative flex aspect-[16/9] w-full items-center justify-center gap-3 overflow-hidden" role="img" aria-label="SPTCloud logo">
   <div aria-hidden="true" class="absolute inset-0" style="background: radial-gradient(55% 80% at 95% 0%, #1f4fae 0%, transparent 70%), radial-gradient(50% 70% at 0% 100%, #123a7a 0%, transparent 70%), linear-gradient(160deg, #0a1638 0%, #0b1d48 100%);"></div>
-  <img src="/img/sptcloud-logo.svg" alt="" class="relative size-14 drop-shadow-[0_6px_18px_rgba(74,146,255,.45)]" loading="lazy" />
+  <img src="/img/sptcloud-logo.svg" alt="" class="relative size-[min(56px,12cqw)] shrink-0 drop-shadow-[0_6px_18px_rgba(74,146,255,.45)]" loading="lazy" />
   <span class="relative font-sans text-[34px] font-extrabold tracking-tight text-white">SPTCloud</span>
 </div>
 )}
 {kind === 'atlas' && (
-<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: an axial CT slice with color-labeled organs and a hover label reading Liver">
-          <rect width="320" height="180" fill="#0b0d12"/>
-          <ellipse cx="150" cy="92" rx="118" ry="70" fill="#3a3f48"/>
-          <ellipse cx="150" cy="92" rx="108" ry="61" fill="#262b33"/>
-          <path d="M60 70 Q70 44 120 40 Q150 40 150 62 Q140 90 110 104 Q80 112 66 98 Z" fill="#e07a5f" opacity=".85"/>
-          <path d="M214 60 Q238 62 244 86 Q240 108 222 112 Q210 96 212 74 Z" fill="#8d96ff" opacity=".85"/>
-          <ellipse cx="112" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
-          <ellipse cx="196" cy="122" rx="15" ry="11" fill="#f2cc8f" opacity=".85"/>
-          <circle cx="152" cy="132" r="13" fill="#d9dde3"/><circle cx="152" cy="132" r="6" fill="#262b33"/>
-          <circle cx="156" cy="104" r="7" fill="#c9302c" opacity=".9"/>
-          <line x1="96" y1="68" x2="62" y2="24" stroke="#fff" stroke-width="1.2"/>
-          <rect x="18" y="10" width="78" height="24" rx="5" fill="#ffffff"/>
-          <text x="57" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0b0d12">Liver · 肝</text>
-        </svg>
+<div class="relative aspect-[16/9] w-full overflow-hidden" style="container-type: inline-size;" role="img" aria-label="Sectional anatomy atlas logo">
+  <div aria-hidden="true" class="absolute inset-0" style="background: radial-gradient(55% 75% at 85% 15%, rgba(169,203,255,.16) 0%, transparent 70%), radial-gradient(45% 60% at 10% 95%, rgba(169,203,255,.08) 0%, transparent 70%), #000;"></div>
+  <div class="relative flex h-full items-center justify-center" style="gap: min(14px, 3cqw);">
+    <svg aria-hidden="true" class="shrink-0 drop-shadow-[0_6px_18px_rgba(169,203,255,.25)]" style="width: min(56px, 12cqw); height: min(56px, 12cqw);" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#151b23" stroke="#2f3b4b" stroke-width=".8"/><ellipse cx="16" cy="16" rx="11" ry="8.5" fill="none" stroke="#a9cbff" stroke-width="2.2"/><circle cx="16" cy="20" r="2.4" fill="#a9cbff"/></svg>
+    <span class="whitespace-nowrap font-semibold leading-none tracking-[-0.02em] text-[#eef3f9]" style="font-family: 'Instrument Sans', system-ui, sans-serif; font-size: min(30px, 6.4cqw);">Sectional anatomy atlas</span>
+  </div>
+</div>
 )}

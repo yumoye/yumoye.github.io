@@ -43,7 +43,7 @@ export const projects = [
   },
   {
     title: 'AI-assisted radiology atlas for education and clinical decision support',
-    status: 'In progress',
+    status: 'Live at atlas.biomedcloud.org · manuscript in preparation',
     summary: 'CT and MRI anatomy labeled by AI and refined by radiologists, for teaching and for clinical decision support.',
   },
   {
