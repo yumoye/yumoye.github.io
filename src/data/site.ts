@@ -36,10 +36,20 @@ export const projects = [
     where: 'Purdue University', when: '2024 – present', lead: true,
     features: [
       ['Platforms', 'SPTCloud for single-particle tracking; BioMedCloud for microscopy (SMLM), fundus photography and CT.'],
-      ['Compute', 'Deep-learning algorithms containerized with Docker and run as scalable workflows on AWS.'],
+      ['Compute', 'Deep-learning algorithms containerized with Docker and run on AWS with parallel computation and elastic resource allocation.'],
       ['Interface', 'Web tools to configure experiments, submit and monitor jobs, and explore results.'],
-      ['Scale', 'Parallel computation, elastic resource allocation and reproducible workflows.'],
+      ['Benchmarking', 'Deep-learning models benchmarked in the cloud on public radiology and fundus imaging datasets.'],
     ] as [string, string][],
+  },
+  {
+    title: 'AI-assisted radiology atlas for education and clinical decision support',
+    status: 'Manuscript in preparation',
+    summary: 'CT and MRI anatomy labeled by AI and refined by radiologists, for teaching and for clinical decision support.',
+  },
+  {
+    title: 'Cloud PACS integration and AI-assisted diagnosis',
+    status: 'Two manuscripts in preparation',
+    summary: 'A cloud-based imaging platform that connects PACS across hospitals and adds AI-assisted diagnosis, with an OCR workflow that identifies patients on medical films and matches them to PACS records.',
   },
   {
     title: 'Residual attention network for diabetic retinopathy classification',
@@ -63,7 +73,7 @@ export const projects = [
     where: 'Nantong University with University of Southern California', when: '2018 – 2019',
     summary: 'U-Net and Mask R-CNN for retinal structures and abnormalities, integrated into fundus screening software for residents of Nanjing.',
   },
-] as { title: string; tag?: string; where: string; when: string; lead?: boolean; features?: [string, string][]; summary?: string; metric?: [string, string] }[];
+] as { title: string; tag?: string; where?: string; when?: string; status?: string; lead?: boolean; features?: [string, string][]; summary?: string; metric?: [string, string] }[];
 
 // Fill in url (and code) when a demo goes live; status follows automatically.
 export const demos = [
