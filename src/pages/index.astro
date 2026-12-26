@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import DemoArt from '../components/DemoArt.astro';
 import {
   profile, gallery, projects, demos, pubThemes,
   patents, experience, education, certifications, skills, honors,
@@ -7,103 +8,110 @@ import {
 
 const base = import.meta.env.BASE_URL;
 const nav = [
-  ['about', 'About'], ['research', 'Research'], ['experience', 'Experience'],
-  ['publications', 'Publications'], ['education', 'Education'], ['contact', 'Contact'],
+  ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
+  ['experience', 'Experience'], ['publications', 'Publications'], ['education', 'Education'], ['contact', 'Contact'],
 ];
-// counts shown in the intro tile
-const allPubs = pubThemes.flatMap((g) => g.items);
-const pubCount = { published: allPubs.filter((p) => 'venue' in p).length, prep: allPubs.filter((p) => !('venue' in p)).length };
+// counts shown beside the Publications heading
+const pubCount = { published: pubThemes.flatMap((g) => g.items).filter((p) => 'venue' in p).length, prep: pubThemes.flatMap((g) => g.items).filter((p) => !('venue' in p)).length };
 // bold the site owner's name in author lists
 const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
 const lead = projects.find((p) => p.lead)!;
 const rest = projects.filter((p) => !p.lead);
-const demo = Object.fromEntries(demos.map((d) => [d.kind, d]));
 ---
 <Base title="Moye Yu" description="Moye Yu — physician and Ph.D. student in Biomedical Engineering at Purdue University, working on AI for medical imaging and cloud-native imaging platforms.">
 
   <!-- Navigation -->
-  <header class="sticky top-0 z-40 border-b border-line/70 bg-mist/85 backdrop-blur-xl">
-    <nav aria-label="Sections" class="wrap flex h-16 items-center">
-      <div class="mx-auto flex gap-1 overflow-x-auto [scrollbar-width:none] sm:gap-2">
-        {nav.map(([id, label]) => (
-          <a href={`#${id}`} class="shrink-0 rounded-full px-3.5 py-2 text-[17px] text-[#8b909b] transition hover:text-ink [&.is-active]:bg-paper [&.is-active]:text-ink">{label}</a>
+  <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
+    <nav aria-label="Sections" class="wrap flex h-16 items-center gap-6">
+      <div class="mx-auto flex gap-2 overflow-x-auto [scrollbar-width:none]">
+        {nav.slice(1).map(([id, label]) => (
+          <a href={`#${id}`} class="shrink-0 rounded-full px-3.5 py-2 text-[17px] text-[#8b909b] transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
         ))}
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Intro bento -->
-    <section id="about" class="wrap pt-6 pb-4 sm:pt-8">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[minmax(250px,auto)_minmax(250px,auto)]">
-
-        <!-- name + bio -->
-        <div class="tile reveal flex flex-col p-8 sm:col-span-2 lg:row-span-2 lg:p-10">
-          <p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-accent">Radiology · AI · Cloud computing</p>
-          <h1 class="mt-4 font-serif text-5xl font-medium leading-[1.02] tracking-tight xl:text-6xl">
+    <!-- Hero -->
+    <section id="about" class="relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_65%)]"></div>
+      <div class="wrap relative grid items-center gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-16">
+        <div class="reveal order-2 md:order-1">
+          <h1 class="font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
             {profile.name}<span class="text-mute">, {profile.degrees}</span>
           </h1>
-          <p class="mt-3 text-lg text-mute">{profile.role}</p>
-          <div class="mt-6 space-y-3 text-[16px] leading-relaxed">
+          <p class="mt-5 text-lg text-mute sm:text-xl">{profile.role}</p>
+          <div class="mt-8 max-w-[62ch] space-y-4 text-[17px] leading-relaxed">
             {profile.bio.map((p) => <p>{p}</p>)}
           </div>
-          <dl class="mt-auto grid grid-cols-3 gap-4 border-t border-line pt-5">
-            <div><dt class="sr-only">Peer-reviewed papers</dt><dd class="font-serif text-4xl font-medium tabular-nums">{pubCount.published}</dd><p class="text-[13px] text-mute">peer-reviewed papers</p></div>
-            <div><dt class="sr-only">Manuscripts in preparation</dt><dd class="font-serif text-4xl font-medium tabular-nums">{pubCount.prep}</dd><p class="text-[13px] text-mute">in preparation</p></div>
-            <div><dt class="sr-only">Patents</dt><dd class="font-serif text-4xl font-medium tabular-nums">{patents.length}</dd><p class="text-[13px] text-mute">patents</p></div>
-          </dl>
         </div>
-
-        <!-- portrait -->
-        <div class="tile reveal overflow-hidden lg:row-span-2">
-          <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
-            class="aspect-[4/5] h-full w-full object-cover object-top lg:aspect-auto" />
-        </div>
-
-        <!-- platforms -->
-        <div class="flex flex-col gap-4 lg:row-span-2">
-          <a href={demo.biomedcloud.url} rel="noopener" class="tile tile-link reveal flex flex-1 flex-col justify-center p-6"
-             style="background: radial-gradient(70% 90% at 15% 15%, #e3f0ff 0%, transparent 70%), radial-gradient(60% 80% at 90% 80%, #ece8ff 0%, transparent 70%), #fbfcff;">
-            <span class="flex items-center justify-between"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0b2a5b]/60">Platform</span><span class="live">Live</span></span>
-            <img src={`${base}img/biomedcloud-logo.svg`} alt="BioMedCloud" class="mt-3 w-[85%] max-w-[260px]" />
-            <span class="mt-3 text-[14px] leading-snug text-[#0b2a5b]/75">{demo.biomedcloud.sub} <span aria-hidden="true">→</span></span>
-          </a>
-          <a href={demo.sptcloud.url} rel="noopener" class="tile tile-link reveal flex flex-1 flex-col justify-center p-6 text-white"
-             style="background: radial-gradient(60% 90% at 100% 0%, #1f4fae 0%, transparent 70%), linear-gradient(160deg, #0a1638 0%, #0b1d48 100%);">
-            <span class="flex items-center justify-between"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/50">Platform</span><span class="live">Live</span></span>
-            <span class="mt-3 flex items-center gap-3"><img src={`${base}img/sptcloud-logo.svg`} alt="" class="size-11" /><b class="text-[26px] font-extrabold tracking-tight">SPTCloud</b></span>
-            <span class="mt-3 text-[14px] leading-snug text-white/70">{demo.sptcloud.sub} <span aria-hidden="true">→</span></span>
-          </a>
-          <div class="tile reveal flex flex-col justify-center p-6">
-            <span class="flex items-center justify-between"><span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-mute">Platform</span><span class="rounded-full bg-mist px-2.5 py-0.5 text-[12px] font-medium text-mute">Coming soon</span></span>
-            <b class="mt-2 font-serif text-[22px] font-semibold leading-tight">{demo.atlas.name}</b>
-            <span class="mt-1 text-[14px] leading-snug text-mute">{demo.atlas.sub}</span>
+        <div class="reveal order-1 md:order-2">
+          <div class="relative mx-auto w-44 sm:w-56 md:w-full">
+            <div aria-hidden="true" class="absolute -inset-3 rounded-[28px] border border-line"></div>
+            <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
+              class="relative aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)]" />
           </div>
         </div>
-
-        <!-- imaging -->
-        {gallery.map((g) => (
-          <figure class="tile reveal group relative overflow-hidden bg-black">
-            <img src={`${base}${g.src}`} width="600" height="750" loading="lazy" alt={g.alt}
-              class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-10 text-white">
-              <b class="block text-[15px] font-semibold">{g.title}</b>
-              <span class="text-[12.5px] text-white/70">{g.sub}</span>
-            </figcaption>
-          </figure>
-        ))}
       </div>
-      <p class="mt-3 text-[12px] text-mute">
-        Images from public datasets: CMMD (TCIA) and MAMA-MIA I-SPY2 case, <a class="underline underline-offset-2 hover:text-ink" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; Medical Segmentation Decathlon Task09, adapted, <a class="underline underline-offset-2 hover:text-ink" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; IDRiD, CC BY 4.0. Platforms and images are for research and teaching only, not for clinical diagnosis.
-      </p>
+    </section>
+
+    <!-- Imaging gallery -->
+    <section aria-labelledby="g-title" class="bg-night text-white">
+      <div class="wrap py-16 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="g-title" class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Imaging</h2>
+          <p class="max-w-md text-[15px] text-white/60">Modalities I work with, from screening mammography to retinal photography.</p>
+        </div>
+        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {gallery.map((g) => (
+            <figure class="reveal group relative overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+              <img src={`${base}${g.src}`} width="600" height="750" loading="lazy" alt={g.alt}
+                class="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 pt-12">
+                <b class="block text-base font-semibold">{g.title}</b>
+                <span class="text-[13px] text-white/70">{g.sub}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mt-6 text-[13px] text-white/50">
+          Images from public datasets: CMMD (TCIA) and MAMA-MIA I-SPY2 case, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; Medical Segmentation Decathlon Task09, adapted, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; IDRiD, CC BY 4.0. Research use only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section id="platforms" class="section bg-mist">
+      <div class="wrap">
+        <h2 class="h-section">Platforms</h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {demos.map((d) => {
+            const Tag = d.url ? 'a' : 'article';
+            return (
+            <Tag class="reveal card flex flex-col overflow-hidden" {...(d.url ? { href: d.url, rel: 'noopener', 'aria-label': `${d.name} (opens the live site)` } : {})}>
+              <DemoArt kind={d.kind} />
+              <div class="flex flex-1 flex-col px-6 py-5">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-2xl font-bold leading-tight tracking-tight">{d.name}</h3>
+                  {d.url
+                    ? <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-1 text-[13px] font-semibold text-signal"><span class="size-1.5 animate-pulse rounded-full bg-signal"></span>Live</span>
+                    : <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
+                </div>
+                <p class="mt-2 text-[15px] leading-relaxed text-mute">{d.sub}</p>
+              </div>
+            </Tag>
+            );
+          })}
+        </div>
+      </div>
     </section>
 
     <!-- Research -->
     <section id="research" class="section">
       <div class="wrap">
         <h2 class="h-section">Research</h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <article class="tile reveal grid gap-8 p-8 md:col-span-2 xl:col-span-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          <article class="reveal card md:col-span-2 grid gap-8 p-7 sm:p-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
             <div>
               <span class="chip border-accent/30 text-accent">{lead.tag}</span>
               <h3 class="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight">{lead.title}</h3>
@@ -114,11 +122,11 @@ const demo = Object.fromEntries(demos.map((d) => [d.kind, d]));
             </ul>
           </article>
           {rest.map((p) => (
-            <article class="tile reveal p-6">
+            <article class="reveal card p-7">
               <h3 class="font-serif text-xl font-semibold leading-snug">{p.title}</h3>
-              <p class="mt-2 text-[13px] text-mute">{p.where} · {p.when}</p>
-              <ul class="mt-4 space-y-2 text-[14px] leading-relaxed">
-                {p.points.map((t) => <li class="flex gap-2.5"><span aria-hidden="true" class="mt-[8px] size-1.5 shrink-0 rounded-full bg-mute/50"></span>{t}</li>)}
+              <p class="mt-2 text-[14px] text-mute">{p.where} · {p.when}</p>
+              <ul class="mt-4 space-y-2 text-[15px] leading-relaxed">
+                {p.points.map((t) => <li class="flex gap-3"><span aria-hidden="true" class="mt-[9px] size-1.5 shrink-0 rounded-full bg-mute/50"></span>{t}</li>)}
               </ul>
             </article>
           ))}
@@ -126,87 +134,96 @@ const demo = Object.fromEntries(demos.map((d) => [d.kind, d]));
       </div>
     </section>
 
-    <!-- Experience + skills -->
-    <section id="experience" class="section pt-0">
-      <div class="wrap grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div class="tile reveal p-8">
+    <!-- Experience -->
+    <section id="experience" class="section bg-mist">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div class="lg:sticky lg:top-28 lg:self-start">
           <h2 class="h-section">Experience</h2>
-          <ol class="mt-6 divide-y divide-line">
-            {experience.map((j) => (
-              <li class="grid gap-x-6 gap-y-0.5 py-3.5 md:grid-cols-[150px_minmax(0,1fr)]">
-                <p class="text-[14px] tabular-nums text-mute md:pt-0.5">{j.when}</p>
-                <div><h3 class="text-[16px] font-semibold leading-snug">{j.role}</h3><p class="text-[14px] text-mute">{j.org}</p></div>
-              </li>
-            ))}
-          </ol>
+          <div class="mt-8 rounded-2xl border border-line bg-paper p-5">
+            <h3 class="kicker">Skills</h3>
+            <dl class="mt-3 space-y-4">
+              {skills.map(([k, items]) => (
+                <div>
+                  <dt class="text-[14px] font-semibold">{k}</dt>
+                  <dd class="mt-1.5 flex flex-wrap gap-1.5">{items.map((t) => <span class="rounded-md bg-mist px-2 py-0.5 text-[12.5px] text-ink/80">{t}</span>)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <aside aria-labelledby="skills-title" class="tile reveal p-8">
-          <h2 id="skills-title" class="h-section">Skills</h2>
-          <dl class="mt-6 space-y-5">
-            {skills.map(([k, items]) => (
-              <div>
-                <dt class="text-[14px] font-semibold">{k}</dt>
-                <dd class="mt-2 flex flex-wrap gap-1.5">{items.map((t) => <span class="rounded-md bg-mist px-2 py-0.5 text-[13px] text-ink/80">{t}</span>)}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+        <ol class="relative border-l border-line">
+          {experience.map((j) => (
+            <li class="reveal relative pb-8 pl-8 last:pb-0">
+              <span aria-hidden="true" class="absolute -left-[6.5px] top-2 size-3 rounded-full border-2 border-paper bg-accent ring-1 ring-line"></span>
+              <p class="text-[14px] tabular-nums text-mute">{j.when}</p>
+              <h3 class="mt-1 text-[19px] font-semibold leading-snug">{j.role}</h3>
+              <p class="text-[15px] text-mute">{j.org}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
     <!-- Publications -->
-    <section id="publications" class="section pt-0">
-      <div class="wrap">
-        <div class="tile reveal p-8 lg:p-10">
+    <section id="publications" class="section">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div class="lg:sticky lg:top-28 lg:self-start">
           <h2 class="h-section">Publications</h2>
-          <div class="mt-6 space-y-8">
-            {pubThemes.map((g) => (
-              <div>
-                <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em]">{g.theme}</h3>
-                <ol>
-                  {g.items.map((p) => (
-                    <li class="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
-                      <div>
-                        <p class="font-serif text-[16px] leading-snug">{p.title}</p>
-                        {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
-                      </div>
-                      {p.venue
-                        ? <span class="text-[13px] font-semibold tabular-nums text-accent sm:pt-0.5 sm:text-right">{p.year}</span>
-                        : <span class="text-[13px] text-mute sm:pt-0.5 sm:text-right">In prep.</span>}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-            <div>
-              <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em]">Patents</h3>
-              <ol class="grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
-                {patents.map(([t, n]) => (
-                  <li class="border-b border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
+          <dl class="mt-6 flex gap-6 text-mute lg:flex-col lg:gap-2">
+            <div class="flex items-baseline gap-2"><dt class="sr-only">Peer-reviewed</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.published}</dd><span class="text-[14px]">peer-reviewed</span></div>
+            <div class="flex items-baseline gap-2"><dt class="sr-only">In preparation</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.prep}</dd><span class="text-[14px]">in preparation</span></div>
+            <div class="flex items-baseline gap-2"><dt class="sr-only">Patents</dt><dd class="font-serif text-2xl text-ink tabular-nums">{patents.length}</dd><span class="text-[14px]">patents</span></div>
+          </dl>
+        </div>
+        <div class="space-y-8">
+          {pubThemes.map((g) => (
+            <div class="reveal">
+              <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">{g.theme}</h3>
+              <ol>
+                {g.items.map((p) => (
+                  <li class="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
+                    <div>
+                      <p class="font-serif text-[16px] leading-snug">{p.title}</p>
+                      {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
+                    </div>
+                    {p.venue
+                      ? <span class="text-[13px] font-semibold tabular-nums text-accent sm:pt-0.5 sm:text-right">{p.year}</span>
+                      : <span class="text-[13px] text-mute sm:pt-0.5 sm:text-right">In prep.</span>}
+                  </li>
                 ))}
               </ol>
             </div>
+          ))}
+
+          <div class="reveal">
+            <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">Patents</h3>
+            <ol class="grid gap-x-8 sm:grid-cols-2">
+              {patents.map(([t, n]) => (
+                <li class="border-b border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
+
     <!-- Education, honors -->
-    <section id="education" class="section pt-0">
-      <div class="wrap grid gap-4 lg:grid-cols-2">
-        <div class="tile reveal p-8">
+    <section id="education" class="section bg-mist">
+      <div class="wrap grid gap-14 lg:grid-cols-2">
+        <div>
           <h2 class="h-section">Education</h2>
-          <ul class="mt-4 divide-y divide-line">
+          <ul class="mt-8 divide-y divide-line">
             {education.map(([d, s, w]) => (
-              <li class="py-3.5"><p class="font-semibold">{d}</p><p class="text-[14px] text-mute">{s} · <span class="tabular-nums">{w}</span></p></li>
+              <li class="py-4"><p class="font-semibold">{d}</p><p class="text-[15px] text-mute">{s}</p><p class="text-[14px] tabular-nums text-mute">{w}</p></li>
             ))}
           </ul>
-          <h3 class="kicker mt-6">Certification</h3>
-          <ul class="mt-2 space-y-1.5 text-[14px]">{certifications.map((c) => <li>{c}</li>)}</ul>
+          <h3 class="kicker mt-10">Certification</h3>
+          <ul class="mt-2 space-y-2 text-[15px]">{certifications.map((c) => <li>{c}</li>)}</ul>
         </div>
-        <div class="tile reveal p-8">
+        <div>
           <h2 class="h-section">Honors</h2>
-          <ul class="mt-4 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
+          <ul class="mt-8 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -214,9 +231,9 @@ const demo = Object.fromEntries(demos.map((d) => [d.kind, d]));
 
   <!-- Contact -->
   <footer id="contact" class="bg-night text-white">
-    <div class="wrap grid gap-8 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+    <div class="wrap grid gap-10 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <div>
-        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Get in touch</h2>
+        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-6xl">Get in touch</h2>
         <p class="mt-4 max-w-xl text-white/60">{profile.address}</p>
       </div>
       <div class="flex flex-wrap gap-3">

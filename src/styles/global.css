@@ -16,9 +16,9 @@
 
 @layer base {
   :root { color-scheme: light dark; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body {
-    @apply bg-mist text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
     overflow-x: clip;
   }
@@ -39,16 +39,13 @@
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8; }
-  .section { @apply py-6 sm:py-8; }
-  .h-section { @apply font-serif text-3xl sm:text-4xl font-medium tracking-tight; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .h-section { @apply font-serif text-4xl sm:text-5xl font-medium tracking-tight; }
   .kicker { @apply text-sm font-medium text-mute; }
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[13px] text-mute; }
   .btn { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-[15px] font-medium transition hover:border-ink/40; }
   .btn-primary { @apply border-accent bg-accent text-paper hover:opacity-90; }
-  .tile { @apply rounded-3xl border border-line bg-paper; }
-  .tile-link { @apply transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,.45)]; }
-  .live { @apply inline-flex items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-0.5 text-[12px] font-semibold text-signal before:size-1.5 before:animate-pulse before:rounded-full before:bg-signal before:content-['']; }
   .card { @apply rounded-2xl border border-line bg-paper transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)]; }
 }
 
