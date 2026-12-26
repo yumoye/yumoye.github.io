@@ -28,39 +28,42 @@ export const gallery = [
   { src: 'img/fundus.jpg', title: 'Fundus photography', sub: 'Diabetic retinopathy · IDRiD', alt: 'Fundus photograph with hard exudates of diabetic retinopathy' },
 ];
 
+// Research. The lead project is featured; the rest list as rows with an optional key result.
 export const projects = [
   {
     title: 'Cloud-native platforms for biomedical image analysis',
     tag: 'SPTCloud & BioMedCloud',
-    where: 'Purdue University', when: 'Aug 2024 – present', lead: true,
-    points: [
-      'SPTCloud for single-particle tracking; BioMedCloud for super-resolution microscopy (SMLM), fundus photography and CT.',
-      'Multiple deep-learning algorithms containerized with Docker and deployed as scalable workflows on AWS.',
-      'Web interfaces for experiment configuration, job submission, monitoring and interactive visualization.',
-      'Parallel computation, elastic resource allocation and standardized, reproducible workflows.',
-    ],
+    where: 'Purdue University', when: '2024 – present', lead: true,
+    features: [
+      ['Platforms', 'SPTCloud for single-particle tracking; BioMedCloud for microscopy (SMLM), fundus photography and CT.'],
+      ['Compute', 'Deep-learning algorithms containerized with Docker and run as scalable workflows on AWS.'],
+      ['Interface', 'Web tools to configure experiments, submit and monitor jobs, and explore results.'],
+      ['Scale', 'Parallel computation, elastic resource allocation and reproducible workflows.'],
+    ] as [string, string][],
   },
   {
     title: 'Residual attention network for diabetic retinopathy classification',
-    where: 'Nantong University', when: 'Feb – Oct 2019',
-    points: ['Proposed a residual attention network for diabetic retinopathy grading.', 'Average accuracy improvement of 3.2% on benchmark datasets.'],
+    where: 'Nantong University', when: '2019',
+    summary: 'A residual attention network for diabetic retinopathy grading, tested on benchmark datasets.',
+    metric: ['+3.2%', 'average accuracy'],
   },
   {
     title: 'DCGAN for medical image class imbalance',
-    where: 'Tencent AI Lab (Healthcare)', when: 'Feb – Jun 2019',
-    points: ['Synthetic fundus images from a DCGAN to mitigate class imbalance.', 'Classification accuracy improved from 93.42% to 95.63% in a Kaggle diabetic retinopathy competition.'],
+    where: 'Tencent AI Lab (Healthcare)', when: '2019',
+    summary: 'Synthetic fundus images from a DCGAN to offset class imbalance in a Kaggle diabetic retinopathy challenge.',
+    metric: ['95.6%', 'accuracy, up from 93.4%'],
   },
   {
     title: 'Fundus image abnormality detection',
-    where: 'University of Science and Technology of China', when: 'Dec 2018 – Jul 2019',
-    points: ['Annotated abnormal regions; implemented YOLOv3, RetinaNet and CornerNet.', 'Optimized the loss function for fast detection of small lesions.'],
+    where: 'University of Science and Technology of China', when: '2018 – 2019',
+    summary: 'YOLOv3, RetinaNet and CornerNet, with a loss function tuned for fast detection of small lesions.',
   },
   {
     title: 'Deep learning on a research Eye-PACS platform',
-    where: 'Nantong University with University of Southern California', when: 'Mar 2018 – Jun 2019',
-    points: ['U-Net and Mask R-CNN for detection and segmentation of retinal structures and abnormalities.', 'Qt / PyQt Eye-PACS interface for visualizing detected abnormalities; algorithms integrated into fundus screening software for residents of Nanjing.'],
+    where: 'Nantong University with University of Southern California', when: '2018 – 2019',
+    summary: 'U-Net and Mask R-CNN for retinal structures and abnormalities, integrated into fundus screening software for residents of Nanjing.',
   },
-];
+] as { title: string; tag?: string; where: string; when: string; lead?: boolean; features?: [string, string][]; summary?: string; metric?: [string, string] }[];
 
 // Fill in url (and code) when a demo goes live; status follows automatically.
 export const demos = [

@@ -111,30 +111,45 @@ const rest = projects.filter((p) => !p.lead);
       </div>
     </section>
 
-    <!-- Research -->
+    <!-- Research: featured current project, then earlier work as rows -->
     <section id="research" class="section">
-      <div class="wrap">
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <h2 class="h-section">Research</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-2">
-          <article class="reveal card md:col-span-2 grid gap-8 p-7 sm:p-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-            <div>
-              <span class="chip border-accent/30 text-accent">{lead.tag}</span>
-              <h3 class="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight">{lead.title}</h3>
-              <p class="mt-3 text-[15px] text-mute">{lead.where} · {lead.when}</p>
+        <div>
+          <article class="reveal card overflow-hidden">
+            <div class="border-b border-line px-7 pb-7 pt-8 sm:px-10 sm:pt-10">
+              <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">Current focus · {lead.tag}</p>
+              <h3 class="mt-3 max-w-[30ch] font-serif text-[32px] font-medium leading-[1.15] tracking-tight sm:text-[38px]">{lead.title}</h3>
+              <p class="mt-3 text-[14px] text-mute">{lead.where} · {lead.when}</p>
             </div>
-            <ul class="space-y-3 text-[16px] leading-relaxed">
-              {lead.points.map((t) => <li class="flex gap-3"><span aria-hidden="true" class="mt-[10px] size-1.5 shrink-0 rounded-full bg-accent"></span>{t}</li>)}
-            </ul>
+            <dl class="grid sm:grid-cols-2">
+              {lead.features!.map(([k, v], i) => (
+                <div class:list={['px-7 py-6 sm:px-10', i % 2 === 0 && 'sm:border-r sm:border-line', i < 2 && 'border-b border-line', i === 2 && 'border-b border-line sm:border-b-0']}>
+                  <dt class="flex items-baseline gap-3 font-serif text-[19px] font-medium text-ink">
+                    <span class="text-[13px] font-sans font-semibold tabular-nums text-accent">0{i + 1}</span>{k}
+                  </dt>
+                  <dd class="mt-1.5 text-[15px] leading-relaxed text-ink/75">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </article>
-          {rest.map((p) => (
-            <article class="reveal card p-7">
-              <h3 class="font-serif text-xl font-semibold leading-snug">{p.title}</h3>
-              <p class="mt-2 text-[14px] text-mute">{p.where} · {p.when}</p>
-              <ul class="mt-4 space-y-2 text-[15px] leading-relaxed">
-                {p.points.map((t) => <li class="flex gap-3"><span aria-hidden="true" class="mt-[9px] size-1.5 shrink-0 rounded-full bg-mute/50"></span>{t}</li>)}
-              </ul>
-            </article>
-          ))}
+
+          <p class="mt-14 text-[12px] font-semibold uppercase tracking-[0.16em] text-mute">Earlier work</p>
+          <ol class="mt-4 border-t border-ink/80">
+            {rest.map((p) => (
+              <li class="reveal group grid gap-x-8 gap-y-2 border-b border-line py-6 sm:grid-cols-[110px_minmax(0,1fr)_150px]">
+                <span class="text-[13px] font-semibold tabular-nums text-mute sm:pt-1.5">{p.when}</span>
+                <div>
+                  <h3 class="font-serif text-[22px] font-medium leading-snug tracking-tight transition-colors duration-300 group-hover:text-accent">{p.title}</h3>
+                  <p class="mt-1 text-[13px] text-mute">{p.where}</p>
+                  <p class="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-ink/75">{p.summary}</p>
+                </div>
+                {p.metric
+                  ? <div class="sm:pt-1 sm:text-right"><p class="font-serif text-[34px] font-medium leading-none tracking-tight text-accent">{p.metric[0]}</p><p class="mt-1.5 text-[12px] leading-snug text-mute">{p.metric[1]}</p></div>
+                  : <span class="hidden sm:block"></span>}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
