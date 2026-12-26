@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import DemoArt from '../components/DemoArt.astro';
+import Icon from '../components/Icon.astro';
 import {
   profile, gallery, projects, demos, pubThemes,
   patents, experience, education, skills,
@@ -136,12 +137,12 @@ const rest = projects.filter((p) => !p.lead);
 
     <!-- Experience -->
     <section id="experience" class="section bg-mist">
-      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
         <div class="lg:sticky lg:top-28 lg:self-start">
           <h2 class="h-section">Experience</h2>
           <div class="mt-8 rounded-2xl border border-line bg-paper p-5">
             <h3 class="kicker">Skills</h3>
-            <dl class="mt-3 space-y-4">
+            <dl class="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {skills.map(([k, items]) => (
                 <div>
                   <dt class="text-[14px] font-semibold">{k}</dt>
@@ -151,7 +152,7 @@ const rest = projects.filter((p) => !p.lead);
             </dl>
           </div>
         </div>
-        <ol class="relative border-l border-line">
+        <ol class="relative border-l border-line lg:mt-[76px]">
           {experience.map((j) => (
             <li class="reveal relative pb-8 pl-8 last:pb-0">
               <span aria-hidden="true" class="absolute -left-[6.5px] top-2 size-3 rounded-full border-2 border-paper bg-accent ring-1 ring-line"></span>
@@ -221,14 +222,22 @@ const rest = projects.filter((p) => !p.lead);
 
   <!-- Contact -->
   <footer id="contact" class="bg-night text-white">
-    <div class="wrap grid gap-10 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-      <div>
-        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-6xl">Get in touch</h2>
-        <p class="mt-4 max-w-xl text-white/60">{profile.address}</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a class="btn border-white bg-white text-night hover:opacity-90" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a class="btn border-white/25 text-white hover:border-white" href={profile.linkedin} rel="noopener">LinkedIn</a>
+    <div class="wrap grid gap-10 py-16 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+      <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-6xl">Get in touch</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="btn border-white bg-white text-night hover:opacity-90" href={`mailto:${profile.email}`}><Icon name="email" class="size-[18px]" />Email me</a>
+        {[
+          ['linkedin', 'LinkedIn', profile.linkedin],
+          ['scholar', 'Google Scholar', profile.social.scholar],
+          ['x', 'Twitter / X', profile.social.x],
+          ['instagram', 'Instagram', profile.social.instagram],
+          ['youtube', 'YouTube', profile.social.youtube],
+        ].filter(([, , url]) => url).map(([name, label, url]) => (
+          <a href={url} rel="noopener" aria-label={label} title={label}
+             class="grid size-11 place-items-center rounded-full border border-white/25 text-white/80 transition hover:border-white hover:text-white">
+            <Icon name={name} />
+          </a>
+        ))}
       </div>
     </div>
     <div class="wrap border-t border-white/10 py-6 text-[13px] text-white/40">© {new Date().getFullYear()} Moye Yu</div>

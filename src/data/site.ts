@@ -6,6 +6,13 @@ export const profile = {
   role: 'Ph.D. student in Biomedical Engineering, Purdue University',
   email: 'ymoye@purdue.edu',
   linkedin: 'https://www.linkedin.com/in/moye-yu-0b53642b1/',
+  // Social links shown as icons in the footer; an icon appears only once its URL is filled in.
+  social: {
+    scholar: null as string | null,   // Google Scholar profile URL
+    x: null as string | null,         // Twitter / X profile URL
+    instagram: null as string | null,
+    youtube: null as string | null,
+  },
   address: 'Weldon School of Biomedical Engineering, Purdue University, West Lafayette, IN',
   bio: [
     'I am a licensed physician trained in radiology, now working at the intersection of clinical medicine, medical imaging and artificial intelligence. Before my Ph.D., I practiced as a radiologist, built deep-learning systems for fundus imaging, and spent four years leading clinical information systems — PACS, pharmacy, infusion and clinical-trial platforms — at Fudan University Shanghai Cancer Center.',
