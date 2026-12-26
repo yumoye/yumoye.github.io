@@ -15,8 +15,8 @@ export const profile = {
   },
   address: 'Weldon School of Biomedical Engineering, Purdue University, West Lafayette, IN',
   bio: [
-    'I am a licensed physician trained in radiology, now working at the intersection of clinical medicine, medical imaging and artificial intelligence. Before my Ph.D., I practiced as a radiologist, built deep-learning systems for fundus imaging, and spent four years leading clinical information systems — PACS, pharmacy, infusion and clinical-trial platforms — at Fudan University Shanghai Cancer Center.',
-    'At Purdue, I develop cloud-native platforms that make deep-learning analysis of biomedical images reproducible and scalable. My goal is AI that is built with clinical workflows in mind and holds up when deployed.',
+    'I build AI and cloud computing applications for radiology. At Purdue, I develop cloud-native platforms, including BioMedCloud and SPTCloud, that run deep-learning image analysis from a web browser, from CT segmentation to retinal disease grading, on elastic computing that scales with each workload and keeps costs low.',
+    'I come to this work as a licensed physician trained in radiology. I practiced as a radiologist, built deep-learning systems for fundus imaging, and spent four years leading clinical information systems, including PACS and imaging reporting, at Fudan University Shanghai Cancer Center. That background drives my goal: AI that fits into radiology workflows and holds up in clinical deployment.',
   ],
 };
 
