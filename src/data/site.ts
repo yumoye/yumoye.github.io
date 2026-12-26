@@ -26,6 +26,7 @@ export const gallery = [
   { src: 'img/chest.jpg', title: 'Chest CT', sub: 'Lung window', alt: 'Axial chest CT in lung window at the level of the pulmonary hila' },
   { src: 'img/mri.jpg', title: 'Breast MRI', sub: 'Tumor segmentation', alt: 'Breast DCE-MRI slice with the tumor outlined in red' },
   { src: 'img/ct.jpg', title: 'Abdominal CT', sub: 'Spleen segmentation', alt: 'Axial contrast-enhanced abdominal CT with the spleen outlined in red' },
+  { src: 'img/heart.jpg', title: 'Cardiac MRI', sub: 'Left atrium segmentation', alt: 'Sagittal cardiac MRI through the aortic arch with the left atrium outlined in red' },
   { src: 'img/fundus.jpg', title: 'Fundus photography', sub: 'Diabetic retinopathy', alt: 'Fundus photograph with hard exudates of diabetic retinopathy' },
 ];
 

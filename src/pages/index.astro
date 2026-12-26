@@ -59,7 +59,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
           <h2 id="g-title" class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Imaging</h2>
           <p class="max-w-md text-[15px] text-white/60">Modalities I work with, from brain MRI to retinal photography.</p>
         </div>
-        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {gallery.map((g) => (
             <figure class="reveal group relative overflow-hidden rounded-xl bg-black ring-1 ring-white/10">
               <img src={`${base}${g.src}`} width="1200" height="1200" loading="lazy" alt={g.alt}
@@ -282,7 +282,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
       <p>© {new Date().getFullYear()} Moye Yu · Thanks for stopping by.</p>
       <details class="group sm:max-w-[60%] sm:text-right">
         <summary class="cursor-pointer list-none transition hover:text-white [&::-webkit-details-marker]:hidden">About the images</summary>
-        <p class="mt-2 text-[12px] leading-relaxed text-white/45">The scans shown here come from openly shared datasets, with thanks to their contributors: OpenNeuro ds000117, CC0; LIDC-IDRI (TCIA), <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>; MAMA-MIA I-SPY2 case, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; APTOS 2019 Blindness Detection (Kaggle); Medical Segmentation Decathlon Task09, adapted, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
+        <p class="mt-2 text-[12px] leading-relaxed text-white/45">The scans shown here come from openly shared datasets, with thanks to their contributors: OpenNeuro ds000117, CC0; LIDC-IDRI (TCIA), <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>; MAMA-MIA I-SPY2 case, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; APTOS 2019 Blindness Detection (Kaggle); Medical Segmentation Decathlon Tasks 02 and 09, adapted, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.</p>
       </details>
     </div>
   </footer>
