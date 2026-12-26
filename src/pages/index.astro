@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DemoArt from '../components/DemoArt.astro';
 import {
-  profile, gallery, projects, demos, publications, featuredManuscript, manuscripts,
+  profile, gallery, projects, demos, pubThemes,
   patents, experience, education, certifications, skills, honors,
 } from '../data/site';
 
@@ -11,8 +11,10 @@ const nav = [
   ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
   ['publications', 'Publications'], ['experience', 'Experience'], ['education', 'Education'], ['contact', 'Contact'],
 ];
+// counts shown beside the Publications heading
+const pubCount = { published: pubThemes.flatMap((g) => g.items).filter((p) => 'venue' in p).length, prep: pubThemes.flatMap((g) => g.items).filter((p) => !('venue' in p)).length };
 // bold the site owner's name in author lists
-const authors = (s: string) => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
+const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
 const lead = projects.find((p) => p.lead)!;
 const rest = projects.filter((p) => !p.lead);
 ---
@@ -135,48 +137,39 @@ const rest = projects.filter((p) => !p.lead);
     <!-- Publications -->
     <section id="publications" class="section bg-mist">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div><h2 class="h-section lg:sticky lg:top-28">Publications</h2></div>
-        <div class="space-y-9">
-          <div>
-            <h3 class="kicker">Peer-reviewed</h3>
-            <ol class="mt-2 divide-y divide-line">
-              {publications.map((p) => (
-                <li class="reveal grid gap-0.5 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-                  <div>
-                    <p class="font-serif text-[17px] leading-snug">{p.title}</p>
-                    <p class="mt-1 text-[14px] text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)}</p>
-                    <p class="text-[14px] italic text-mute">{p.venue}</p>
-                  </div>
-                  <span class="text-[14px] tabular-nums text-mute sm:pt-0.5">{p.year}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <h2 class="h-section">Publications</h2>
+          <dl class="mt-6 flex gap-6 text-mute lg:flex-col lg:gap-2">
+            <div class="flex items-baseline gap-2"><dt class="sr-only">Peer-reviewed</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.published}</dd><span class="text-[14px]">peer-reviewed</span></div>
+            <div class="flex items-baseline gap-2"><dt class="sr-only">In preparation</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.prep}</dd><span class="text-[14px]">in preparation</span></div>
+            <div class="flex items-baseline gap-2"><dt class="sr-only">Patents</dt><dd class="font-serif text-2xl text-ink tabular-nums">{patents.length}</dd><span class="text-[14px]">patents</span></div>
+          </dl>
+        </div>
+        <div class="space-y-8">
+          {pubThemes.map((g) => (
+            <div class="reveal">
+              <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">{g.theme}</h3>
+              <ol>
+                {g.items.map((p) => (
+                  <li class="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
+                    <div>
+                      <p class="font-serif text-[16px] leading-snug">{p.title}</p>
+                      {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
+                    </div>
+                    {p.venue
+                      ? <span class="text-[13px] font-semibold tabular-nums text-accent sm:pt-0.5 sm:text-right">{p.year}</span>
+                      : <span class="text-[13px] text-mute sm:pt-0.5 sm:text-right">In prep.</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
 
-          <div>
-            <h3 class="kicker">Manuscripts in preparation</h3>
-            <ol class="mt-2 divide-y divide-line">
-              <li class="reveal py-3">
-                <p class="font-serif text-[17px] leading-snug">{featuredManuscript.title}</p>
-                <p class="mt-1 text-[14px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
-              </li>
-              {manuscripts.map((t) => (
-                <li class="reveal py-3">
-                  <p class="font-serif text-[17px] leading-snug">{t}</p>
-                  <p class="mt-1 text-[14px] text-mute"><b class="font-semibold text-ink">Yu M</b>. In preparation.</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div>
-            <h3 class="kicker">Patents</h3>
-            <ol class="mt-2 divide-y divide-line">
+          <div class="reveal">
+            <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">Patents</h3>
+            <ol class="grid gap-x-8 sm:grid-cols-2">
               {patents.map(([t, n]) => (
-                <li class="grid gap-0.5 py-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-                  <p class="text-[14px] leading-snug">{t}</p>
-                  <span class="text-[13px] tabular-nums text-mute">{n}</span>
-                </li>
+                <li class="border-b border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
               ))}
             </ol>
           </div>

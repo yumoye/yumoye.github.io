@@ -70,23 +70,34 @@ export const demos = [
   },
 ];
 
-export const publications = [
-  { title: 'Intelligent detection and applied research on diabetic retinopathy based on the residual attention network', authors: 'Yu M, Wang Y', venue: 'International Journal of Imaging Systems and Technology. 2022;32(5):1789–1800.', year: '2022' },
-  { title: 'The application of deep learning framework in quantifying retinal structures on ophthalmic image in research eye-PACS', authors: 'Yu M, Zhang S, Liu BJ, Zhao S, Sang A, Dong J, Wu H', venue: 'Medical Imaging 2019: Imaging Informatics for Healthcare, Research, and Applications. Proc SPIE 10954:1095402.', year: '2019' },
-  { title: 'Exploration and application of ESB high availability architecture based on hospital information system', authors: 'Huang Z, Wang Y, Wang Z, Cai Y, Yu M', venue: 'Chinese Journal of Medical Devices. 2022;(3):46.', year: '2022' },
-];
-
-export const featuredManuscript = {
-  title: 'BioMedCloud: An elastic, scalable, and cost-efficient cloud computing framework for biomedical image analysis.',
-};
-
-export const manuscripts = [
-  'Cloud-Based Benchmarking of Deep Learning Models on Public Radiology and Fundus Imaging Datasets.',
-  'Development of an AI-Assisted Radiology Atlas for Medical Education and Clinical Decision Support.',
-  'Development of a Cloud-Based Medical Imaging Platform for Multi-Hospital PACS Integration and AI-Assisted Diagnosis.',
-  'Automated Patient Identification and Record Matching from Medical Films Using OCR: A PACS-Integrated Clinical Informatics Workflow.',
-  'Polysomnographic Feature Extraction and Machine Learning-Based Prediction of Obstructive Sleep Apnea Risk Using the NCH Sleep DataBank.',
-  'SPTCloud: a cloud-native end-to-end platform for reproducible and scalable single particle tracking analysis.',
+// Papers grouped by research theme. Published items carry authors, venue and year;
+// items without a venue are manuscripts in preparation.
+export const pubThemes = [
+  {
+    theme: 'Cloud platforms for biomedical image analysis',
+    items: [
+      { title: 'BioMedCloud: An elastic, scalable, and cost-efficient cloud computing framework for biomedical image analysis' },
+      { title: 'SPTCloud: a cloud-native end-to-end platform for reproducible and scalable single particle tracking analysis' },
+      { title: 'Cloud-based benchmarking of deep learning models on public radiology and fundus imaging datasets' },
+      { title: 'Development of a cloud-based medical imaging platform for multi-hospital PACS integration and AI-assisted diagnosis' },
+    ],
+  },
+  {
+    theme: 'AI for medical imaging',
+    items: [
+      { title: 'Intelligent detection and applied research on diabetic retinopathy based on the residual attention network', authors: 'Yu M, Wang Y', venue: 'Int J Imaging Syst Technol. 2022;32(5):1789–1800', year: '2022' },
+      { title: 'The application of deep learning framework in quantifying retinal structures on ophthalmic image in research eye-PACS', authors: 'Yu M, Zhang S, Liu BJ, Zhao S, Sang A, Dong J, Wu H', venue: 'Proc SPIE 10954, Medical Imaging 2019: Imaging Informatics', year: '2019' },
+      { title: 'Development of an AI-assisted radiology atlas for medical education and clinical decision support' },
+    ],
+  },
+  {
+    theme: 'Clinical informatics',
+    items: [
+      { title: 'Exploration and application of ESB high availability architecture based on hospital information system', authors: 'Huang Z, Wang Y, Wang Z, Cai Y, Yu M', venue: 'Chin J Med Devices. 2022;(3):46', year: '2022' },
+      { title: 'Automated patient identification and record matching from medical films using OCR: a PACS-integrated clinical informatics workflow' },
+      { title: 'Polysomnographic feature extraction and machine learning-based prediction of obstructive sleep apnea risk using the NCH Sleep DataBank' },
+    ],
+  },
 ];
 
 export const patents = [
