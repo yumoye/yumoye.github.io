@@ -7,7 +7,7 @@
   --color-paper: #ffffff;
   --color-mist: #f4f5f8;
   --color-line: #e6e7ec;
-  --color-edge: #dcdee4;
+  --color-edge: #d5d8df;
   --ease-soft: cubic-bezier(.22, 1, .36, 1);
   --color-mute: #5d616d;
   --color-accent: #2433d6;
@@ -54,6 +54,7 @@
 /* Card hover: slow lift, soft shadow, darker edge. Listed in one place so the
    reveal transition below does not cancel it. */
 .card {
+  box-shadow: 0 1px 2px rgba(15, 20, 40, .04);
   transition: translate .6s var(--ease-soft), box-shadow .6s var(--ease-soft), border-color .4s ease;
 }
 .card:hover {
