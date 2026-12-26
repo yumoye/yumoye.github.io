@@ -8,7 +8,7 @@ import {
 
 const base = import.meta.env.BASE_URL;
 const nav = [
-  ['about', 'About'], ['research', 'Research'], ['demo', 'Demo'],
+  ['about', 'About'], ['demo', 'Demo'], ['research', 'Research'],
   ['publications', 'Publications'], ['experience', 'Experience'], ['education', 'Education'], ['contact', 'Contact'],
 ];
 // bold the site owner's name in author lists
@@ -78,8 +78,34 @@ const rest = projects.filter((p) => !p.lead);
       </div>
     </section>
 
+    <!-- Demo -->
+    <section id="demo" class="section bg-mist">
+      <div class="wrap">
+        <h2 class="h-section">Demo</h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+          {demos.map((d) => {
+            const Tag = d.url ? 'a' : 'article';
+            return (
+            <Tag class="reveal card flex flex-col overflow-hidden" {...(d.url ? { href: d.url, rel: 'noopener', 'aria-label': `${d.name} (opens the live site)` } : {})}>
+              <DemoArt kind={d.kind} />
+              <div class="flex flex-1 flex-col px-6 py-5">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-2xl font-bold leading-tight tracking-tight">{d.name}</h3>
+                  {d.url
+                    ? <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-1 text-[13px] font-semibold text-signal"><span class="size-1.5 animate-pulse rounded-full bg-signal"></span>Live</span>
+                    : <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
+                </div>
+                <p class="mt-2 text-[15px] leading-relaxed text-mute">{d.sub}</p>
+              </div>
+            </Tag>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
     <!-- Research -->
-    <section id="research" class="section bg-mist">
+    <section id="research" class="section">
       <div class="wrap">
         <h2 class="h-section">Research</h2>
         <div class="mt-12 grid gap-5 md:grid-cols-2">
@@ -102,32 +128,6 @@ const rest = projects.filter((p) => !p.lead);
               </ul>
             </article>
           ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Demo -->
-    <section id="demo" class="section">
-      <div class="wrap">
-        <h2 class="h-section">Demo</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
-          {demos.map((d) => {
-            const Tag = d.url ? 'a' : 'article';
-            return (
-            <Tag class="reveal card flex flex-col overflow-hidden" {...(d.url ? { href: d.url, rel: 'noopener', 'aria-label': `${d.name} (opens the live site)` } : {})}>
-              <DemoArt kind={d.kind} />
-              <div class="flex flex-1 flex-col px-6 py-5">
-                <div class="flex items-start justify-between gap-3">
-                  <h3 class="font-serif text-2xl font-medium leading-tight tracking-tight">{d.name}</h3>
-                  {d.url
-                    ? <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-signal/10 px-2.5 py-1 text-[13px] font-semibold text-signal"><span class="size-1.5 animate-pulse rounded-full bg-signal"></span>Live</span>
-                    : <span class="shrink-0 rounded-full bg-mist px-2.5 py-1 text-[13px] font-medium text-mute">Coming soon</span>}
-                </div>
-                <p class="mt-2 text-[15px] leading-relaxed text-mute">{d.sub}</p>
-              </div>
-            </Tag>
-            );
-          })}
         </div>
       </div>
     </section>
