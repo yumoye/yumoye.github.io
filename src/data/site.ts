@@ -45,7 +45,8 @@ export const projects = [
   {
     title: 'AI-assisted radiology atlas for education and clinical decision support',
     status: 'Live at atlas.biomedcloud.org · manuscript in preparation',
-    summary: 'CT and MRI anatomy labeled by AI and refined by radiologists, for teaching and for clinical decision support.',
+    summary: 'A free teaching atlas for medical students and radiology trainees: real CT of the head, neck, chest, abdomen and pelvis and MRI of the lumbar spine and knee, with labeled structures, key points and a quiz. Runs in the browser, with nothing to install.',
+    metric: ['1,221', 'labeled structures'],
   },
   {
     title: 'Cloud PACS integration and AI-assisted diagnosis',
