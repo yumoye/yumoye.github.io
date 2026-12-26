@@ -20,49 +20,70 @@ const rest = projects.filter((p) => !p.lead);
 ---
 <Base title="Moye Yu" description="Moye Yu — physician and Ph.D. student in Biomedical Engineering at Purdue University, working on AI for medical imaging and cloud-native imaging platforms.">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
-    <nav aria-label="Sections" class="wrap flex h-16 items-center gap-6">
-      <div class="mx-auto flex gap-2 overflow-x-auto [scrollbar-width:none]">
-        {nav.slice(1).map(([id, label]) => (
-          <a href={`#${id}`} class="shrink-0 rounded-full px-3.5 py-2 text-[17px] text-[#8b909b] transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
-        ))}
-      </div>
+  <!-- Mobile navigation (the sidebar takes over from lg up) -->
+  <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-xl lg:hidden">
+    <nav aria-label="Sections" class="flex h-14 items-center gap-1 overflow-x-auto px-4 [scrollbar-width:none]">
+      {nav.map(([id, label]) => (
+        <a href={`#${id}`} class="shrink-0 rounded-full px-3 py-1.5 text-[15px] text-[#8b909b] transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
+      ))}
     </nav>
   </header>
 
+  <div class="lg:grid lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
+  <!-- Sidebar -->
+  <aside class="border-b border-line px-5 py-8 sm:px-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-8 lg:py-10 xl:px-10">
+    <div class="flex items-center gap-4">
+      <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
+        class="aspect-[4/5] w-24 shrink-0 rounded-xl object-cover shadow-[0_16px_32px_-20px_rgba(0,0,0,.5)] lg:w-[92px]" />
+      <div>
+        <h1 class="font-serif text-3xl font-semibold leading-tight tracking-tight lg:text-[28px]">{profile.name}</h1>
+        <p class="font-serif text-[17px] text-mute">{profile.degrees}</p>
+      </div>
+    </div>
+    <p class="mt-4 text-[14px] leading-snug text-mute">{profile.role}</p>
+
+    <nav aria-label="Sections" class="mt-7 hidden lg:block">
+      <ul class="space-y-0.5 border-l border-line">
+        {nav.map(([id, label]) => (
+          <li><a href={`#${id}`} class="-ml-px block border-l-2 border-transparent py-1 pl-4 text-[16px] text-[#8b909b] transition hover:text-ink [&.is-active]:border-accent [&.is-active]:font-medium [&.is-active]:text-ink">{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mt-8 lg:mt-auto lg:pt-7">
+      <h2 class="kicker border-b border-line pb-2">Skills</h2>
+      <dl class="mt-3 space-y-3">
+        {skills.map(([k, items]) => (
+          <div>
+            <dt class="text-[13px] font-semibold">{k}</dt>
+            <dd class="mt-1 flex flex-wrap gap-1">{items.map((t) => <span class="rounded-md bg-mist px-1.5 py-0.5 text-[12px] text-ink/80">{t}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </aside>
+
+  <div class="min-w-0">
   <main>
-    <!-- Hero -->
+    <!-- About -->
     <section id="about" class="relative overflow-hidden">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_65%)]"></div>
-      <div class="wrap relative grid items-center gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-16">
-        <div class="reveal order-2 md:order-1">
-          <h1 class="font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
-            {profile.name}<span class="text-mute">, {profile.degrees}</span>
-          </h1>
-          <p class="mt-5 text-lg text-mute sm:text-xl">{profile.role}</p>
-          <div class="mt-8 max-w-[62ch] space-y-4 text-[17px] leading-relaxed">
-            {profile.bio.map((p) => <p>{p}</p>)}
-          </div>
-        </div>
-        <div class="reveal order-1 md:order-2">
-          <div class="relative mx-auto w-44 sm:w-56 md:w-full">
-            <div aria-hidden="true" class="absolute -inset-3 rounded-[28px] border border-line"></div>
-            <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
-              class="relative aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)]" />
-          </div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_85%_10%,black,transparent_60%)]"></div>
+      <div class="wrap relative py-14 sm:py-20">
+        <h2 class="h-section">About</h2>
+        <div class="reveal mt-6 max-w-[70ch] space-y-4 text-[17px] leading-relaxed sm:text-[18px]">
+          {profile.bio.map((p) => <p>{p}</p>)}
         </div>
       </div>
     </section>
 
     <!-- Imaging gallery -->
     <section aria-labelledby="g-title" class="bg-night text-white">
-      <div class="wrap py-16 sm:py-20">
+      <div class="wrap py-14 sm:py-16">
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="g-title" class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Imaging</h2>
+          <h2 id="g-title" class="h-section">Imaging</h2>
           <p class="max-w-md text-[15px] text-white/60">Modalities I work with, from screening mammography to retinal photography.</p>
         </div>
-        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {gallery.map((g) => (
             <figure class="reveal group relative overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
               <img src={`${base}${g.src}`} width="600" height="750" loading="lazy" alt={g.alt}
@@ -84,7 +105,7 @@ const rest = projects.filter((p) => !p.lead);
     <section id="platforms" class="section bg-mist">
       <div class="wrap">
         <h2 class="h-section">Platforms</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
           {demos.map((d) => {
             const Tag = d.url ? 'a' : 'article';
             return (
@@ -110,7 +131,7 @@ const rest = projects.filter((p) => !p.lead);
     <section id="research" class="section">
       <div class="wrap">
         <h2 class="h-section">Research</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-2">
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
           <article class="reveal card md:col-span-2 grid gap-8 p-7 sm:p-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
             <div>
               <span class="chip border-accent/30 text-accent">{lead.tag}</span>
@@ -136,27 +157,13 @@ const rest = projects.filter((p) => !p.lead);
 
     <!-- Experience -->
     <section id="experience" class="section bg-mist">
-      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div class="lg:sticky lg:top-28 lg:self-start">
-          <h2 class="h-section">Experience</h2>
-          <div class="mt-8 rounded-2xl border border-line bg-paper p-5">
-            <h3 class="kicker">Skills</h3>
-            <dl class="mt-3 space-y-4">
-              {skills.map(([k, items]) => (
-                <div>
-                  <dt class="text-[14px] font-semibold">{k}</dt>
-                  <dd class="mt-1.5 flex flex-wrap gap-1.5">{items.map((t) => <span class="rounded-md bg-mist px-2 py-0.5 text-[12.5px] text-ink/80">{t}</span>)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-        <ol class="relative border-l border-line">
+      <div class="wrap">
+        <h2 class="h-section">Experience</h2>
+        <ol class="mt-8 divide-y divide-line border-y border-line">
           {experience.map((j) => (
-            <li class="reveal relative pb-8 pl-8 last:pb-0">
-              <span aria-hidden="true" class="absolute -left-[6.5px] top-2 size-3 rounded-full border-2 border-paper bg-accent ring-1 ring-line"></span>
+            <li class="reveal grid gap-x-8 gap-y-0.5 py-4 md:grid-cols-[170px_minmax(0,1fr)_minmax(0,0.9fr)] md:items-baseline">
               <p class="text-[14px] tabular-nums text-mute">{j.when}</p>
-              <h3 class="mt-1 text-[19px] font-semibold leading-snug">{j.role}</h3>
+              <h3 class="text-[17px] font-semibold leading-snug">{j.role}</h3>
               <p class="text-[15px] text-mute">{j.org}</p>
             </li>
           ))}
@@ -166,16 +173,16 @@ const rest = projects.filter((p) => !p.lead);
 
     <!-- Publications -->
     <section id="publications" class="section">
-      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div class="lg:sticky lg:top-28 lg:self-start">
+      <div class="wrap">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
           <h2 class="h-section">Publications</h2>
-          <dl class="mt-6 flex gap-6 text-mute lg:flex-col lg:gap-2">
-            <div class="flex items-baseline gap-2"><dt class="sr-only">Peer-reviewed</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.published}</dd><span class="text-[14px]">peer-reviewed</span></div>
-            <div class="flex items-baseline gap-2"><dt class="sr-only">In preparation</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.prep}</dd><span class="text-[14px]">in preparation</span></div>
-            <div class="flex items-baseline gap-2"><dt class="sr-only">Patents</dt><dd class="font-serif text-2xl text-ink tabular-nums">{patents.length}</dd><span class="text-[14px]">patents</span></div>
+          <dl class="flex gap-6 text-mute">
+            <div class="flex items-baseline gap-1.5"><dt class="sr-only">Peer-reviewed</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.published}</dd><span class="text-[14px]">peer-reviewed</span></div>
+            <div class="flex items-baseline gap-1.5"><dt class="sr-only">In preparation</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.prep}</dd><span class="text-[14px]">in preparation</span></div>
+            <div class="flex items-baseline gap-1.5"><dt class="sr-only">Patents</dt><dd class="font-serif text-2xl text-ink tabular-nums">{patents.length}</dd><span class="text-[14px]">patents</span></div>
           </dl>
         </div>
-        <div class="space-y-8">
+        <div class="mt-8 space-y-8">
           {pubThemes.map((g) => (
             <div class="reveal">
               <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">{g.theme}</h3>
@@ -210,10 +217,10 @@ const rest = projects.filter((p) => !p.lead);
 
     <!-- Education, honors -->
     <section id="education" class="section bg-mist">
-      <div class="wrap grid gap-14 lg:grid-cols-2">
+      <div class="wrap grid gap-12 xl:grid-cols-2">
         <div>
           <h2 class="h-section">Education</h2>
-          <ul class="mt-8 divide-y divide-line">
+          <ul class="mt-6 divide-y divide-line">
             {education.map(([d, s, w]) => (
               <li class="py-4"><p class="font-semibold">{d}</p><p class="text-[15px] text-mute">{s}</p><p class="text-[14px] tabular-nums text-mute">{w}</p></li>
             ))}
@@ -223,7 +230,7 @@ const rest = projects.filter((p) => !p.lead);
         </div>
         <div>
           <h2 class="h-section">Honors</h2>
-          <ul class="mt-8 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
+          <ul class="mt-6 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -231,9 +238,9 @@ const rest = projects.filter((p) => !p.lead);
 
   <!-- Contact -->
   <footer id="contact" class="bg-night text-white">
-    <div class="wrap grid gap-10 py-20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+    <div class="wrap grid gap-8 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <div>
-        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-6xl">Get in touch</h2>
+        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Get in touch</h2>
         <p class="mt-4 max-w-xl text-white/60">{profile.address}</p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -243,4 +250,6 @@ const rest = projects.filter((p) => !p.lead);
     </div>
     <div class="wrap border-t border-white/10 py-6 text-[13px] text-white/40">© {new Date().getFullYear()} Moye Yu</div>
   </footer>
+  </div>
+  </div>
 </Base>

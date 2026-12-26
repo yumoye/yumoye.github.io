@@ -16,7 +16,8 @@
 
 @layer base {
   :root { color-scheme: light dark; }
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (min-width: 1024px) { html { scroll-padding-top: 0; } }
   body {
     @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: "cv11", "ss01";
@@ -39,9 +40,9 @@
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .section { @apply py-20 sm:py-28; }
-  .h-section { @apply font-serif text-4xl sm:text-5xl font-medium tracking-tight; }
+  .wrap { @apply w-full max-w-[1240px] px-5 sm:px-10 xl:px-14; }
+  .section { @apply py-14 sm:py-20; }
+  .h-section { @apply font-serif text-3xl sm:text-4xl font-medium tracking-tight; }
   .kicker { @apply text-sm font-medium text-mute; }
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[13px] text-mute; }
   .btn { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-[15px] font-medium transition hover:border-ink/40; }
