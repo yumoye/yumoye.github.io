@@ -132,12 +132,12 @@ export const certifications = [
   'National Computer Technology and Software Professional Qualification Certificate, China',
 ];
 
-export const skills = [
-  ['Medical imaging & AI', 'Classification, detection, segmentation and quantitative imaging; machine learning, computer vision, medical data analysis.'],
-  ['Programming', 'Python, SQL, PyTorch, TensorFlow, Keras, scikit-learn, MXNet, OpenCV, Linux, Git, database design.'],
-  ['Cloud & engineering', 'AWS, Docker, Kubernetes, cloud-native and containerized AI workflows, deployment of imaging applications.'],
-  ['Clinical informatics', 'PACS, EHR/HIS, pharmacy and clinical-trial systems; translating clinical needs into technical specifications.'],
-  ['Languages', 'Mandarin Chinese (native); English (professional working proficiency).'],
+// Ordered by emphasis: imaging AI first, then the cloud work, then clinical systems, then tools.
+export const skills: [string, string[]][] = [
+  ['Medical imaging AI', ['Classification', 'Detection', 'Segmentation', 'Quantitative imaging', 'Radiology & fundus']],
+  ['Cloud computing', ['AWS', 'Docker', 'Kubernetes', 'Containerized AI workflows']],
+  ['Clinical informatics', ['PACS', 'HIS / EHR', 'Clinical-trial systems']],
+  ['Programming', ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'SQL', 'Linux', 'Git']],
 ];
 
 export const honors = [
