@@ -200,7 +200,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
                   {g.items.map((p) => (
                     <li class="grid gap-x-6 border-t border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
                       <div>
-                        <p class="font-serif text-[16px] leading-snug">{p.title}</p>
+                        <p class="flex items-start gap-2.5 font-serif text-[16px] leading-snug">{!p.venue && <span aria-hidden="true" class="live-dot relative mt-[8px] shrink-0"></span>}<span>{p.title}</span></p>
                         {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
                       </div>
                       {p.venue
