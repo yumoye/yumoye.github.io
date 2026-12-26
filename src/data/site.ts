@@ -57,15 +57,15 @@ export const projects = [
 // Fill in url (and code) when a demo goes live; status follows automatically.
 export const demos = [
   {
-    kind: 'biomedcloud', name: 'BioMedCloud', sub: 'Elastic cloud computing for biomedical image analysis',
+    kind: 'biomedcloud', name: 'BioMedCloud', sub: 'Run biomedical image analysis from your browser on elastic cloud compute.',
     url: 'https://biomedcloud.org/',
   },
   {
-    kind: 'sptcloud', name: 'SPTCloud', sub: 'Cloud workflows for single-particle tracking with SPTnet',
+    kind: 'sptcloud', name: 'SPTCloud', sub: 'Single-particle tracking with SPTnet, from simulation to inference, in the cloud.',
     url: null,
   },
   {
-    kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'Interactive cross-sectional anatomy for teaching',
+    kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'AI-labeled, radiologist-refined CT and MRI anatomy for teaching.',
     url: null,
   },
 ];
