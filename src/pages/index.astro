@@ -111,8 +111,8 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
         <div data-fold-group class="border-t border-ink/80">
           {projects.map((p) => (
             <div class="fold reveal border-b border-line">
-              <button type="button" class="fold-head flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-[24px] font-medium leading-snug tracking-tight text-ink transition-colors duration-300 hover:text-accent">
-                {p.title}
+              <button type="button" class={`fold-head flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-[24px] font-medium leading-snug tracking-tight transition-colors duration-300 hover:text-accent ${p.ongoing ? 'text-accent' : 'text-ink'}`}>
+                <span>{p.title}{p.ongoing && <span class="ml-3 inline-block translate-y-[-3px] rounded-full bg-accent/10 px-2.5 py-0.5 align-middle font-sans text-[12px] font-semibold tracking-normal text-accent">In progress</span>}</span>
                 <svg class="chev size-5 shrink-0 text-mute transition-transform duration-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
               <div class="fold-body"><div>

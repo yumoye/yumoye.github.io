@@ -32,7 +32,7 @@ export const gallery = [
 // Research. The lead project is featured; the rest list as rows with an optional key result.
 export const projects = [
   {
-    title: 'Cloud-native platforms for biomedical image analysis',
+    title: 'Cloud-native platforms for biomedical image analysis', ongoing: true,
     tag: 'SPTCloud & BioMedCloud',
     where: 'Purdue University', when: '2024 – present', lead: true,
     features: [
@@ -43,13 +43,13 @@ export const projects = [
     ] as [string, string][],
   },
   {
-    title: 'AI-assisted radiology atlas for education and clinical decision support',
+    title: 'AI-assisted radiology atlas for education and clinical decision support', ongoing: true,
     status: 'Live at atlas.biomedcloud.org · manuscript in preparation',
     summary: 'A free teaching atlas for medical students and radiology trainees: real CT of the head, neck, chest, abdomen and pelvis and MRI of the lumbar spine and knee, with labeled structures, key points and a quiz. Runs in the browser, with nothing to install.',
     metric: ['1,221', 'labeled structures'],
   },
   {
-    title: 'Cloud PACS integration and AI-assisted diagnosis',
+    title: 'Cloud PACS integration and AI-assisted diagnosis', ongoing: true,
     where: 'Fudan University Shanghai Cancer Center', when: '2020 – 2024',
     status: 'Two manuscripts in preparation',
     summary: 'A cloud-based imaging platform that connects PACS across hospitals and adds AI-assisted diagnosis, with an OCR workflow that identifies patients on medical films and matches them to PACS records.',
@@ -76,7 +76,7 @@ export const projects = [
     where: 'Nantong University with University of Southern California', when: '2018 – 2019',
     summary: 'U-Net and Mask R-CNN for retinal structures and abnormalities, integrated into fundus screening software for residents of Nanjing.',
   },
-] as { title: string; tag?: string; where?: string; when?: string; status?: string; lead?: boolean; features?: [string, string][]; summary?: string; metric?: [string, string] }[];
+] as { title: string; tag?: string; where?: string; when?: string; status?: string; lead?: boolean; ongoing?: boolean; features?: [string, string][]; summary?: string; metric?: [string, string] }[];
 
 // Fill in url (and code) when a demo goes live; status follows automatically.
 export const demos = [
