@@ -100,7 +100,6 @@ export const pubThemes = [
   {
     theme: 'Cloud platforms for biomedical image analysis',
     items: [
-      { title: 'BioMedCloud: An elastic, scalable, and cost-efficient cloud computing framework for biomedical image analysis' },
       { title: 'SPTCloud: a cloud-native end-to-end platform for reproducible and scalable single particle tracking analysis', status: 'Submitted', venue2: 'Submitted to Future Generation Computer Systems' },
       { title: 'NanoResCloud: a cloud-native platform for reproducible and scalable single-molecule localization microscopy analysis', status: 'Submitted', venue2: 'Submitted to Computer Methods and Programs in Biomedicine' },
       { title: 'Cloud-based benchmarking of deep learning models on public radiology and fundus imaging datasets' },
