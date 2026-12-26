@@ -8,16 +8,11 @@ const { kind } = Astro.props;
 </div>
 )}
 {kind === 'sptcloud' && (
-<svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: single particles with their tracked trajectories">
-          <rect width="320" height="180" fill="#0b0d12"/>
-          <g fill="#3a4150"><circle cx="30" cy="30" r="2"/><circle cx="70" cy="150" r="2"/><circle cx="120" cy="22" r="2"/><circle cx="160" cy="160" r="2"/><circle cx="210" cy="28" r="2"/><circle cx="290" cy="60" r="2"/><circle cx="270" cy="160" r="2"/><circle cx="48" cy="96" r="2"/><circle cx="232" cy="110" r="2"/><circle cx="300" cy="120" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="180" cy="70" r="2"/></g>
-          <g fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-            <polyline stroke="#ff4d6d" points="40,60 52,52 61,63 74,58 82,72 96,66 104,80 118,76 126,90"/>
-            <polyline stroke="#8d96ff" points="150,130 162,118 158,104 172,98 184,108 196,94 206,100 214,86 230,82"/>
-            <polyline stroke="#5fd0c0" points="250,40 244,54 256,62 248,76 262,86 256,100 270,108 266,124"/>
-          </g>
-          <circle cx="126" cy="90" r="6" fill="#ff4d6d"/><circle cx="230" cy="82" r="6" fill="#8d96ff"/><circle cx="266" cy="124" r="6" fill="#5fd0c0"/>
-        </svg>
+<div class="relative flex aspect-[16/9] w-full items-center justify-center gap-3 overflow-hidden" role="img" aria-label="SPTCloud logo">
+  <div aria-hidden="true" class="absolute inset-0" style="background: radial-gradient(55% 80% at 95% 0%, #1f4fae 0%, transparent 70%), radial-gradient(50% 70% at 0% 100%, #123a7a 0%, transparent 70%), linear-gradient(160deg, #0a1638 0%, #0b1d48 100%);"></div>
+  <img src="/img/sptcloud-logo.svg" alt="" class="relative size-14 drop-shadow-[0_6px_18px_rgba(74,146,255,.45)]" loading="lazy" />
+  <span class="relative font-sans text-[34px] font-extrabold tracking-tight text-white">SPTCloud</span>
+</div>
 )}
 {kind === 'atlas' && (
 <svg class="block w-full h-auto" viewBox="0 0 320 180" role="img" aria-label="Illustration: an axial CT slice with color-labeled organs and a hover label reading Liver">
