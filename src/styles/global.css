@@ -7,6 +7,8 @@
   --color-paper: #ffffff;
   --color-mist: #f4f5f8;
   --color-line: #e6e7ec;
+  --color-edge: #dcdee4;
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
   --color-mute: #5d616d;
   --color-accent: #2433d6;
   --color-signal: #ff4d6d;
@@ -29,7 +31,7 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --color-ink: #ecedf2; --color-paper: #0c0d12; --color-mist: #13151d;
-      --color-line: #242734; --color-mute: #a2a6b4; --color-accent: #8f98ff;
+      --color-line: #242734; --color-edge: #2e3242; --color-mute: #a2a6b4; --color-accent: #8f98ff;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -46,11 +48,28 @@
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[13px] text-mute; }
   .btn { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-[15px] font-medium transition hover:border-ink/40; }
   .btn-primary { @apply border-accent bg-accent text-paper hover:opacity-90; }
-  .card { @apply rounded-2xl border border-line bg-paper transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)]; }
+  .card { @apply rounded-2xl border border-edge bg-paper; }
 }
 
+/* Card hover: slow lift, soft shadow, darker edge. Listed in one place so the
+   reveal transition below does not cancel it. */
+.card {
+  transition: translate .6s var(--ease-soft), box-shadow .6s var(--ease-soft), border-color .4s ease;
+}
+.card:hover {
+  translate: 0 -4px;
+  border-color: color-mix(in srgb, var(--color-ink) 14%, var(--color-edge));
+  box-shadow: 0 2px 6px -2px rgba(15, 20, 40, .06), 0 24px 48px -28px rgba(15, 20, 40, .35);
+}
+.card .card-art { transition: scale 1.1s var(--ease-soft); }
+.card:hover .card-art { scale: 1.035; }
+
 /* Gentle reveal: content is visible without JS; only animates when JS marks it. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .7s ease, transform .7s ease,
+    translate .6s var(--ease-soft), box-shadow .6s var(--ease-soft), border-color .4s ease;
+}
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Collapsible publication categories */
