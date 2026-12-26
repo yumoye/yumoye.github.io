@@ -21,10 +21,9 @@ const rest = projects.filter((p) => !p.lead);
   <!-- Navigation -->
   <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-xl">
     <nav aria-label="Sections" class="wrap flex h-16 items-center gap-6">
-      <a href="#about" class="shrink-0 font-serif text-xl font-semibold tracking-tight">Moye Yu</a>
-      <div class="ml-auto flex gap-1 overflow-x-auto [scrollbar-width:none]">
+      <div class="mx-auto flex gap-2 overflow-x-auto [scrollbar-width:none]">
         {nav.slice(1).map(([id, label]) => (
-          <a href={`#${id}`} class="shrink-0 rounded-full px-3 py-2 text-[15px] text-mute transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
+          <a href={`#${id}`} class="shrink-0 rounded-full px-3.5 py-2 text-[17px] text-[#8b909b] transition hover:text-ink [&.is-active]:bg-mist [&.is-active]:text-ink">{label}</a>
         ))}
       </div>
     </nav>
