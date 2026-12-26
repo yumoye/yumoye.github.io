@@ -8,7 +8,7 @@ import {
 
 const base = import.meta.env.BASE_URL;
 const nav = [
-  ['about', 'About'], ['demo', 'Demo'], ['research', 'Research'],
+  ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
   ['publications', 'Publications'], ['experience', 'Experience'], ['education', 'Education'], ['contact', 'Contact'],
 ];
 // bold the site owner's name in author lists
@@ -78,10 +78,10 @@ const rest = projects.filter((p) => !p.lead);
       </div>
     </section>
 
-    <!-- Demo -->
-    <section id="demo" class="section bg-mist">
+    <!-- Platforms -->
+    <section id="platforms" class="section bg-mist">
       <div class="wrap">
-        <h2 class="h-section">Demo</h2>
+        <h2 class="h-section">Platforms</h2>
         <div class="mt-12 grid gap-5 md:grid-cols-3">
           {demos.map((d) => {
             const Tag = d.url ? 'a' : 'article';
