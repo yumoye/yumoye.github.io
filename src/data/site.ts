@@ -134,7 +134,7 @@ export const education = ['Ph.D., Biomedical Engineering', 'M.S., Medical Inform
 export const skills: [string, string[]][] = [
   ['Medical imaging AI', ['Disease classification', 'Lesion detection', 'Organ & tumor segmentation', 'Generative data augmentation', 'CT · MRI · Mammography · Fundus']],
   ['Cloud computing', ['AWS', 'Docker', 'Kubernetes', 'Containerized AI workflows']],
-  ['Clinical informatics', ['PACS', 'HIS / EHR', 'Clinical-trial systems']],
+  ['Clinical informatics', ['PACS & imaging reporting', 'HIS / EHR modernization', 'ESB high-availability integration', 'Multi-vendor integration (GE · Philips · Siemens)', 'HL7 / DICOM']],
   ['Programming', ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'SQL', 'Linux', 'Git']],
 ];
 
