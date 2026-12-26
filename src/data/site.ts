@@ -133,7 +133,7 @@ export const education = ['Ph.D., Biomedical Engineering', 'M.S., Medical Inform
 // Ordered by emphasis: imaging AI first, then the cloud work, then clinical systems, then tools.
 export const skills: [string, string[]][] = [
   ['Medical imaging AI', ['Disease classification', 'Lesion detection', 'Organ & tumor segmentation', 'Generative data augmentation', 'Disease prediction']],
-  ['Cloud computing', ['AWS', 'Docker', 'Kubernetes', 'Elastic computing scaling', 'Cost-performance benchmarking']],
+  ['Cloud computing', ['AWS', 'Docker', 'Kubernetes', 'Elastic computing scaling']],
   ['Clinical informatics', ['PACS & imaging reporting', 'HIS', 'EHR', 'HL7', 'DICOM']],
   ['Programming', ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'SQL', 'Linux', 'Git']],
 ];
