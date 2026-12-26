@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import DemoArt from '../components/DemoArt.astro';
 import {
   profile, gallery, projects, demos, pubThemes,
-  patents, experience, education, certifications, skills, honors,
+  patents, experience, education, skills,
 } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
@@ -208,23 +208,13 @@ const rest = projects.filter((p) => !p.lead);
     </section>
 
 
-    <!-- Education, honors -->
+    <!-- Education -->
     <section id="education" class="section bg-mist">
-      <div class="wrap grid gap-14 lg:grid-cols-2">
-        <div>
-          <h2 class="h-section">Education</h2>
-          <ul class="mt-8 divide-y divide-line">
-            {education.map(([d, s, w]) => (
-              <li class="py-4"><p class="font-semibold">{d}</p><p class="text-[15px] text-mute">{s}</p><p class="text-[14px] tabular-nums text-mute">{w}</p></li>
-            ))}
-          </ul>
-          <h3 class="kicker mt-10">Certification</h3>
-          <ul class="mt-2 space-y-2 text-[15px]">{certifications.map((c) => <li>{c}</li>)}</ul>
-        </div>
-        <div>
-          <h2 class="h-section">Honors</h2>
-          <ul class="mt-8 divide-y divide-line">{honors.map((h) => <li class="py-3 text-[15px] leading-relaxed">{h}</li>)}</ul>
-        </div>
+      <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <h2 class="h-section">Education</h2>
+        <ul class="grid gap-x-8 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-y-0">
+          {education.map((d) => <li class="py-4 text-[17px] font-semibold">{d}</li>)}
+        </ul>
       </div>
     </section>
   </main>

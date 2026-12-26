@@ -120,17 +120,7 @@ export const experience = [
   { when: 'Dec 2012 – Dec 2013', role: 'Clinical training in radiology', org: 'First Affiliated Hospital of USTC, Hefei' },
 ];
 
-export const education = [
-  ['Ph.D., Biomedical Engineering', 'Purdue University, West Lafayette, US', 'Aug 2024 – present'],
-  ['M.S., Medical Informatics', 'Nantong University, Nantong, China', '2017 – 2020'],
-  ['M.D., Radiology', 'Wannan Medical College, Wuhu, China', '2009 – 2014'],
-];
-
-export const certifications = [
-  'Licensed Physician, China',
-  'Licensed Pharmacist in Traditional Chinese Medicine, China',
-  'National Computer Technology and Software Professional Qualification Certificate, China',
-];
+export const education = ['Ph.D., Biomedical Engineering', 'M.S., Medical Informatics', 'M.D., Radiology'];
 
 // Ordered by emphasis: imaging AI first, then the cloud work, then clinical systems, then tools.
 export const skills: [string, string[]][] = [
@@ -140,10 +130,3 @@ export const skills: [string, string[]][] = [
   ['Programming', ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'OpenCV', 'SQL', 'Linux', 'Git']],
 ];
 
-export const honors = [
-  'World Internet Conference Leading Science and Technology Award — AIMIS medical imaging platform',
-  'Second Prize, “Internet+” Student Innovation and Entrepreneurship Competition',
-  'Graduate Academic Scholarship (three years)',
-  'First-Class Undergraduate Academic Scholarship (three years); Undergraduate Academic Scholarship (five years)',
-  'Third Prize, Provincial Computer Competition',
-];
