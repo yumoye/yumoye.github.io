@@ -150,16 +150,27 @@ const rest = projects.filter((p) => !p.lead);
               ))}
             </dl>
           </div>
-          <ol class="relative flex flex-col justify-between gap-6 border-l border-line py-1">
-            {experience.map((j) => (
-              <li class="reveal relative pl-8">
-                <span aria-hidden="true" class="absolute -left-[6.5px] top-2 size-3 rounded-full border-2 border-paper bg-accent ring-1 ring-line"></span>
-                <p class="text-[14px] tabular-nums text-mute">{j.when}</p>
-                <h3 class="mt-1 text-[18px] font-semibold leading-snug">{j.role}</h3>
-                <p class="text-[15px] text-mute">{j.org}</p>
-              </li>
-            ))}
-          </ol>
+          <!-- time axis: dates left of the axis, newest at the top, arrow pointing to the present -->
+          <div class="relative flex flex-col">
+            <span aria-hidden="true" class="absolute bottom-2 left-[127px] top-3 w-0.5 rounded-full bg-gradient-to-b from-accent/60 to-ink/15 sm:left-[187px]"></span>
+            <div class="relative grid grid-cols-[112px_32px_minmax(0,1fr)] items-center sm:grid-cols-[172px_32px_minmax(0,1fr)]">
+              <span class="pr-4 text-right text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">Present</span>
+              <svg aria-hidden="true" class="mx-auto size-4 text-accent" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3.5 9.5 4.5-4.5 4.5 4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span></span>
+            </div>
+            <ol class="mt-4 flex flex-1 flex-col justify-between gap-6">
+              {experience.map((j) => (
+                <li class="reveal relative grid grid-cols-[112px_32px_minmax(0,1fr)] sm:grid-cols-[172px_32px_minmax(0,1fr)]">
+                  <p class="pr-4 pt-0.5 text-right text-[13px] font-medium leading-snug tabular-nums text-mute sm:whitespace-nowrap sm:text-[14px]">{j.when}</p>
+                  <span aria-hidden="true" class="mx-auto mt-1.5 size-3.5 rounded-full border-[3px] border-accent bg-mist"></span>
+                  <div>
+                    <h3 class="text-[17px] font-semibold leading-snug sm:text-[18px]">{j.role}</h3>
+                    <p class="mt-0.5 text-[14px] text-mute sm:text-[15px]">{j.org}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
