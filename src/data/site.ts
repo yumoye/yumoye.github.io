@@ -8,7 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/moye-yu-0b53642b1/',
   // Social links shown as icons in the footer; an icon appears only once its URL is filled in.
   social: {
-    scholar: null as string | null,   // Google Scholar profile URL
+    scholar: 'https://scholar.google.com/citations?user=c-xmRd8AAAAJ' as string | null,   // Google Scholar profile URL
     x: 'https://x.com/yumoye166' as string | null,         // Twitter / X profile URL
     instagram: 'https://www.instagram.com/moye.yu/' as string | null,
     youtube: 'https://www.youtube.com/@MoyeWater' as string | null,
