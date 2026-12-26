@@ -53,3 +53,6 @@
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 
+/* Collapsible publication categories */
+.fold summary::-webkit-details-marker { display: none; }
+.fold[open] .chev { transform: rotate(180deg); }

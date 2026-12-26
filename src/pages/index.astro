@@ -12,8 +12,6 @@ const nav = [
   ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
   ['experience', 'Experience'], ['publications', 'Publications'], ['education', 'Education'], ['contact', 'Contact'],
 ];
-// counts shown beside the Publications heading
-const pubCount = { published: pubThemes.flatMap((g) => g.items).filter((p) => 'venue' in p).length, prep: pubThemes.flatMap((g) => g.items).filter((p) => !('venue' in p)).length };
 // bold the site owner's name in author lists
 const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p }));
 const lead = projects.find((p) => p.lead)!;
@@ -166,45 +164,40 @@ const rest = projects.filter((p) => !p.lead);
       </div>
     </section>
 
-    <!-- Publications -->
+    <!-- Publications: each category collapsed until clicked -->
     <section id="publications" class="section">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div class="lg:sticky lg:top-28 lg:self-start">
-          <h2 class="h-section">Publications</h2>
-          <dl class="mt-6 flex gap-6 text-mute lg:flex-col lg:gap-2">
-            <div class="flex items-baseline gap-2"><dt class="sr-only">Peer-reviewed</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.published}</dd><span class="text-[14px]">peer-reviewed</span></div>
-            <div class="flex items-baseline gap-2"><dt class="sr-only">In preparation</dt><dd class="font-serif text-2xl text-ink tabular-nums">{pubCount.prep}</dd><span class="text-[14px]">in preparation</span></div>
-            <div class="flex items-baseline gap-2"><dt class="sr-only">Patents</dt><dd class="font-serif text-2xl text-ink tabular-nums">{patents.length}</dd><span class="text-[14px]">patents</span></div>
-          </dl>
-        </div>
-        <div class="space-y-8">
-          {pubThemes.map((g) => (
-            <div class="reveal">
-              <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">{g.theme}</h3>
-              <ol>
-                {g.items.map((p) => (
-                  <li class="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
-                    <div>
-                      <p class="font-serif text-[16px] leading-snug">{p.title}</p>
-                      {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
-                    </div>
-                    {p.venue
-                      ? <span class="text-[13px] font-semibold tabular-nums text-accent sm:pt-0.5 sm:text-right">{p.year}</span>
-                      : <span class="text-[13px] text-mute sm:pt-0.5 sm:text-right">In prep.</span>}
-                  </li>
-                ))}
-              </ol>
-            </div>
+        <h2 class="h-section">Publications</h2>
+        <div class="border-t border-ink/80">
+          {[...pubThemes.map((g) => ({ title: g.theme, items: g.items, patents: false })), { title: 'Patents', items: [], patents: true }].map((g) => (
+            <details class="fold reveal border-b border-line">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink transition hover:text-accent">
+                {g.title}
+                <svg class="chev size-4 shrink-0 text-mute transition-transform duration-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </summary>
+              {g.patents ? (
+                <ol class="grid gap-x-8 pb-4 sm:grid-cols-2">
+                  {patents.map(([t, n]) => (
+                    <li class="border-t border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
+                  ))}
+                </ol>
+              ) : (
+                <ol class="pb-4">
+                  {g.items.map((p) => (
+                    <li class="grid gap-x-6 border-t border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_88px]">
+                      <div>
+                        <p class="font-serif text-[16px] leading-snug">{p.title}</p>
+                        {p.venue && <p class="mt-0.5 text-[13px] leading-snug text-mute">{authors(p.authors).map((a) => a.me ? <b class="font-semibold text-ink">{a.p}</b> : a.p)} · <i>{p.venue}</i></p>}
+                      </div>
+                      {p.venue
+                        ? <span class="text-[13px] font-semibold tabular-nums text-accent sm:pt-0.5 sm:text-right">{p.year}</span>
+                        : <span class="text-[13px] text-mute sm:pt-0.5 sm:text-right">In prep.</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </details>
           ))}
-
-          <div class="reveal">
-            <h3 class="border-b border-ink/80 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">Patents</h3>
-            <ol class="grid gap-x-8 sm:grid-cols-2">
-              {patents.map(([t, n]) => (
-                <li class="border-b border-line py-1.5 text-[13px] leading-snug">{t} <span class="whitespace-nowrap text-[12px] tabular-nums text-mute">· {n}</span></li>
-              ))}
-            </ol>
-          </div>
         </div>
       </div>
     </section>
@@ -214,9 +207,21 @@ const rest = projects.filter((p) => !p.lead);
     <section id="education" class="section bg-mist">
       <div class="wrap grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)]">
         <h2 class="h-section">Education</h2>
-        <ul class="grid gap-x-8 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-y-0">
-          {education.map((d) => <li class="py-4 text-[17px] font-semibold">{d}</li>)}
-        </ul>
+        <!-- trajectory axis: oldest degree on the left, current one highlighted -->
+        <ol class="relative grid gap-8 pl-8 sm:grid-cols-3 sm:gap-6 sm:pl-0 sm:pt-10">
+          <span aria-hidden="true" class="absolute bottom-2 left-[7px] top-2 w-px bg-ink/25 sm:bottom-auto sm:left-0 sm:right-3 sm:top-[7px] sm:h-px sm:w-auto"></span>
+          <svg aria-hidden="true" class="absolute -right-0.5 top-[1px] hidden size-[13px] text-ink/40 sm:block" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 2 4 4-4 4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {[...education].reverse().map((d, i, all) => {
+            const now = i === all.length - 1;
+            return (
+              <li class="reveal relative">
+                <span aria-hidden="true" class={`absolute -left-8 top-1.5 size-[15px] rounded-full border-[3px] sm:left-0 sm:-top-10 ${now ? 'border-accent bg-accent ring-4 ring-accent/20' : 'border-accent bg-mist'}`}></span>
+                <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-mute">{['Medicine', 'Informatics', 'Engineering'][i]}</p>
+                <p class={`mt-1 text-[18px] font-semibold leading-snug ${now ? 'text-accent' : ''}`}>{d}</p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   </main>
