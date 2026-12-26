@@ -62,7 +62,7 @@ export const demos = [
   },
   {
     kind: 'sptcloud', name: 'SPTCloud', sub: 'Single-particle tracking with SPTnet, from simulation to inference, in the cloud.',
-    url: null,
+    url: 'https://sptcloud.org/',
   },
   {
     kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'AI-labeled, radiologist-refined CT and MRI anatomy for teaching.',
