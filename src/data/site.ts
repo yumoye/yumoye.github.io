@@ -15,7 +15,7 @@ export const profile = {
   },
   address: 'Weldon School of Biomedical Engineering, Purdue University, West Lafayette, IN',
   bio: [
-    'I build AI and cloud computing applications for radiology. At Purdue, I develop cloud-native platforms, including BioMedCloud and SPTCloud, that run deep-learning image analysis from a web browser, from CT segmentation to retinal disease grading, on elastic computing that scales with each workload and keeps costs low.',
+    'I build AI and cloud computing applications for radiology. At Purdue, I develop cloud-native platforms, including BioMedCloud and SPTCloud, that run deep-learning image analysis from a web browser, such as CT organ segmentation, on elastic computing that scales with each workload and keeps costs low.',
     'I practiced as a radiologist, built deep-learning systems for fundus imaging, and spent four years leading clinical information systems, including PACS and imaging reporting. That background drives my goal: AI that fits into radiology workflows and holds up in clinical deployment.',
   ],
 };
