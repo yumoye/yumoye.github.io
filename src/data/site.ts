@@ -87,7 +87,7 @@ export const demos = [
     url: 'https://sptcloud.org/',
   },
   {
-    kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'AI-labeled, radiologist-refined CT and MRI anatomy for teaching.',
+    kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'A free teaching atlas of cross-sectional anatomy on real CT and MRI, with labeled structures and a quiz.',
     url: 'https://atlas.biomedcloud.org/',
   },
 ];
