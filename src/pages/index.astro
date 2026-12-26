@@ -32,7 +32,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
     <!-- Hero -->
     <section id="about" class="relative overflow-hidden">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 [background-image:radial-gradient(var(--color-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_65%)]"></div>
-      <div class="wrap relative grid items-center gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,240px)] md:gap-16">
+      <div class="wrap relative grid items-center gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:gap-16">
         <div class="reveal order-2 md:order-1">
           <h1 class="font-serif text-5xl font-medium leading-[1.02] tracking-tight sm:text-7xl">
             {profile.name}<span class="text-mute">, {profile.degrees}</span>
@@ -43,7 +43,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
           </div>
         </div>
         <div class="reveal order-1 md:order-2">
-          <div class="relative mx-auto w-36 sm:w-44 md:w-full">
+          <div class="relative mx-auto w-44 sm:w-56 md:w-full">
             <div aria-hidden="true" class="absolute -inset-2.5 rounded-full border border-line"></div>
             <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
               class="relative aspect-square w-full rounded-full object-cover object-[50%_25%] shadow-[0_24px_48px_-24px_rgba(0,0,0,.4)]" />
