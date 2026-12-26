@@ -21,10 +21,12 @@ export const profile = {
 };
 
 export const gallery = [
-  { src: 'img/mg.jpg', title: 'Mammography', sub: 'Breast cancer · CMMD', alt: 'Craniocaudal digital mammogram of a left breast' },
+  { src: 'img/head.jpg', title: 'Brain MRI', sub: 'T1-weighted · OpenNeuro', alt: 'Axial T1-weighted brain MRI at the level of the lateral ventricles' },
+  { src: 'img/chest.jpg', title: 'Chest CT', sub: 'Lung window · LIDC-IDRI', alt: 'Axial chest CT in lung window at the level of the pulmonary hila' },
+  { src: 'img/mg.jpg', title: 'Mammography', sub: 'Breast cancer screening · CMMD', alt: 'Craniocaudal digital mammogram of a left breast' },
   { src: 'img/mri.jpg', title: 'Breast MRI', sub: 'Tumor segmentation · MAMA-MIA', alt: 'Breast DCE-MRI slice with the tumor outlined in red' },
-  { src: 'img/ct.jpg', title: 'Abdominal CT', sub: 'Spleen segmentation on BioMedCloud', alt: 'Axial abdominal CT slice with the spleen outlined by TotalSegmentator' },
-  { src: 'img/fundus.jpg', title: 'Fundus photography', sub: 'Diabetic retinopathy grading · IDRiD', alt: 'Fundus photograph with exudates of diabetic retinopathy' },
+  { src: 'img/ct.jpg', title: 'Abdominal CT', sub: 'Spleen segmentation · MSD', alt: 'Axial contrast-enhanced abdominal CT with the spleen outlined in red' },
+  { src: 'img/fundus.jpg', title: 'Fundus photography', sub: 'Diabetic retinopathy · IDRiD', alt: 'Fundus photograph with hard exudates of diabetic retinopathy' },
 ];
 
 export const projects = [
