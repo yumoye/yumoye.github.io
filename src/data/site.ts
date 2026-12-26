@@ -124,7 +124,7 @@ export const experience = [
   { when: 'Jul 2020 – Aug 2024', role: 'Product lead, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai' },
   { when: 'May – Oct 2019', role: 'AI product developer & product manager', org: 'Tencent AI Lab, Healthcare, Shenzhen' },
   { when: 'Sep 2017 – Jul 2018', role: 'Medical system developer', org: 'Jiangsu Zhongkang Software Co., Nantong' },
-  { when: 'Jul 2014 – Mar 2017', role: 'Radiologist and Chinese herbal pharmacist', org: "Bozhou People's Hospital, Bozhou" },
+  { when: 'Jul 2014 – Mar 2017', role: 'Radiologist', org: "Bozhou People's Hospital, Bozhou" },
   { when: 'Dec 2012 – Dec 2013', role: 'Clinical training in radiology', org: 'First Affiliated Hospital of USTC, Hefei' },
 ];
 
