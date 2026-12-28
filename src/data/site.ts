@@ -93,6 +93,10 @@ export const demos = [
     kind: 'atlas', name: 'AI-Assisted Radiology Atlas', sub: 'A free teaching atlas of cross-sectional anatomy on real CT and MRI, with labeled structures and a quiz.',
     url: 'https://atlas.biomedcloud.org/',
   },
+  {
+    kind: 'simulator', name: 'Imaging Simulator', sub: 'A training simulator for X-ray, CT and MRI scanning, with practice cases, scoring and timed exams.',
+    url: 'https://scan.biomedcloud.org/',
+  },
 ];
 
 // Papers grouped by research theme. Published items carry authors, venue and year;

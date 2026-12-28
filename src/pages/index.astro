@@ -78,7 +78,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
     <section id="platforms" class="section bg-mist">
       <div class="wrap">
         <h2 class="h-section">Platforms</h2>
-        <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {demos.map((d) => {
             const Tag = d.url ? 'a' : 'article';
             return (
