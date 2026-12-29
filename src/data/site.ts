@@ -97,6 +97,10 @@ export const demos = [
     kind: 'simulator', name: 'Imaging Simulator', sub: 'A training simulator for X-ray, CT and MRI scanning, with practice cases, scoring and timed exams.',
     url: 'https://scan.biomedcloud.org/',
   },
+  {
+    kind: 'radread', name: 'RadRead', sub: 'Reading and reporting practice for junior radiologists: read each case on your own, write the report, then decide which AI prompts to accept.',
+    url: 'https://radread.biomedcloud.org/',
+  },
 ];
 
 // Papers grouped by research theme. Published items carry authors, venue and year;
