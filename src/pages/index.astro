@@ -67,9 +67,11 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
               </a>
             ))}
           </div>
-          <div class="mt-3 flex items-center justify-center gap-3">
-            <a class="btn border-ink bg-ink text-paper hover:opacity-90" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener">CV</a>
-            <span class="text-[13px] text-mute">Oct 2026</span>
+          <div class="mt-3 flex justify-center">
+            <div class="relative">
+              <a class="btn border-ink bg-ink text-paper hover:opacity-90" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener">CV</a>
+              <span class="absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap text-[13px] text-mute">Oct 2026</span>
+            </div>
           </div>
         </div>
       </div>
