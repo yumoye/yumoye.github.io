@@ -48,7 +48,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
             <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
               class="relative aspect-square w-full rounded-full object-cover object-[50%_25%] shadow-[0_24px_48px_-24px_rgba(0,0,0,.4)]" />
           </div>
-          <div id="contact" class="mt-8 flex items-center justify-center gap-1.5 pb-5">
+          <div id="contact" class="mt-8 flex items-center justify-center gap-1.5">
             <a href={`mailto:${profile.email}`} aria-label="Email" title="Email"
                class="grid size-8 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
               <Icon name="email" class="size-4" />
@@ -66,10 +66,7 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
                 <Icon name={name} class="size-4" />
               </a>
             ))}
-            <span class="relative">
-              <a class="grid size-8 place-items-center rounded-full bg-ink text-[12px] font-semibold tracking-tight text-paper transition hover:opacity-80" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener" aria-label="CV (PDF), updated October 2026" title="CV">CV</a>
-              <span class="absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap text-[11px] text-mute">Oct 2026</span>
-            </span>
+            <a class="grid size-8 place-items-center rounded-full bg-ink text-[12px] font-semibold tracking-tight text-paper transition hover:opacity-80" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV">CV</a>
           </div>
         </div>
       </div>
