@@ -9,7 +9,7 @@ import {
 
 const base = import.meta.env.BASE_URL;
 const nav = [
-  ['about', 'About'], ['contact', 'Contact'], ['platforms', 'Platforms'], ['research', 'Research'],
+  ['about', 'About'], ['platforms', 'Platforms'], ['research', 'Research'],
   ['experience', 'Experience'], ['publications', 'Publications & Patents'], ['education', 'Education'],
 ];
 // bold the site owner's name in author lists
@@ -41,13 +41,29 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
           <div class="mt-8 max-w-[76ch] space-y-4 text-[17px] leading-relaxed">
             {profile.bio.map((p) => <p>{p}</p>)}
           </div>
-          <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="mt-8 flex flex-wrap items-center gap-2.5">
             <a class="btn border-ink bg-ink text-paper hover:opacity-90" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener">
               <svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3" /></svg>
               CV
             </a>
-            <span class="text-[14px] text-mute">Updated October 2026</span>
+            <div id="contact" class="flex flex-wrap items-center gap-2.5">
+              <a class="btn border-ink bg-ink text-paper hover:opacity-90" href={`mailto:${profile.email}`}><Icon name="email" class="size-[18px]" />Email me</a>
+              {[
+                ['linkedin', 'LinkedIn', profile.linkedin],
+                ['scholar', 'Google Scholar', profile.social.scholar],
+                ['github', 'GitHub', profile.social.github],
+                ['x', 'Twitter / X', profile.social.x],
+                ['instagram', 'Instagram', profile.social.instagram],
+                ['youtube', 'YouTube', profile.social.youtube],
+              ].filter(([, , url]) => url).map(([name, label, url]) => (
+                <a href={url} rel="noopener" aria-label={label} title={label}
+                   class="grid size-11 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
+                  <Icon name={name} />
+                </a>
+              ))}
+            </div>
           </div>
+          <p class="mt-3 text-[13px] text-mute">CV updated October 2026</p>
         </div>
         <div class="reveal order-1 md:order-2">
           <div class="relative mx-auto w-44 sm:w-56 md:w-full">
@@ -55,29 +71,6 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
             <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
               class="relative aspect-square w-full rounded-full object-cover object-[50%_25%] shadow-[0_24px_48px_-24px_rgba(0,0,0,.4)]" />
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="border-t border-line bg-mist">
-      <div class="wrap grid gap-10 py-12 sm:py-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <h2 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Get in touch</h2>
-        <div class="flex flex-wrap items-center gap-3">
-          <a class="btn btn-primary" href={`mailto:${profile.email}`}><Icon name="email" class="size-[18px]" />Email me</a>
-          {[
-            ['linkedin', 'LinkedIn', profile.linkedin],
-            ['scholar', 'Google Scholar', profile.social.scholar],
-            ['github', 'GitHub', profile.social.github],
-            ['x', 'Twitter / X', profile.social.x],
-            ['instagram', 'Instagram', profile.social.instagram],
-            ['youtube', 'YouTube', profile.social.youtube],
-          ].filter(([, , url]) => url).map(([name, label, url]) => (
-            <a href={url} rel="noopener" aria-label={label} title={label}
-               class="grid size-11 place-items-center rounded-full border border-ink/20 bg-paper text-ink/70 transition hover:border-ink hover:text-ink">
-              <Icon name={name} />
-            </a>
-          ))}
         </div>
       </div>
     </section>
