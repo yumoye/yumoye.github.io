@@ -150,6 +150,7 @@ export const patents = [
 ];
 
 export const experience = [
+  { when: 'Spring 2025', role: 'Graduate teaching assistant, BME 49500 Deep Learning', org: 'Weldon School of Biomedical Engineering, Purdue University' },
   { when: 'Jul 2020 – Aug 2024', role: 'Product lead, Information and Big Data Center', org: 'Fudan University Shanghai Cancer Center, Shanghai' },
   { when: 'May – Oct 2019', role: 'AI product manager', org: 'Tencent AI Lab, Healthcare, Shenzhen' },
   { when: 'Sep 2017 – Jul 2018', role: 'Medical system developer', org: 'Jiangsu Zhongkang Software Co., Nantong' },
