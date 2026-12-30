@@ -101,6 +101,10 @@ export const demos = [
     kind: 'radread', name: 'RadRead', sub: 'Reading and reporting practice for junior radiologists: read each case on your own, write the report, then decide which AI prompts to accept.',
     url: 'https://radread.biomedcloud.org/',
   },
+  {
+    kind: 'stepcommons', name: 'StepCommons', sub: 'A bilingual USMLE study community: share notes and files, write up exam experience and ask questions, in Chinese or English.',
+    url: 'https://stepcommons.org/',
+  },
 ];
 
 // Papers grouped by research theme. Published items carry authors, venue and year;

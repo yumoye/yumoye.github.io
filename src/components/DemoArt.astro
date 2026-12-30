@@ -33,3 +33,10 @@ const { kind } = Astro.props;
   <span class="relative font-sans text-[34px] font-semibold tracking-tight text-[#eef3f9]">RadRead</span>
 </div>
 )}
+{kind === 'stepcommons' && (
+<div class="relative flex aspect-[16/9] w-full items-center justify-center gap-3 overflow-hidden" role="img" aria-label="StepCommons logo">
+  <div aria-hidden="true" class="absolute inset-0" style="background: radial-gradient(55% 75% at 85% 15%, rgba(255,255,255,.14) 0%, transparent 70%), radial-gradient(45% 60% at 10% 95%, rgba(10,20,120,.35) 0%, transparent 70%), #1d39f2;"></div>
+  <img src="/img/stepcommons-logo.svg" alt="" class="relative -mr-1 size-[68px] shrink-0" loading="lazy" />
+  <span class="relative font-sans text-[34px] font-bold tracking-tight text-white">StepCommons</span>
+</div>
+)}
