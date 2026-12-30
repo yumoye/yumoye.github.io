@@ -41,30 +41,11 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
           <div class="mt-8 max-w-[76ch] space-y-4 text-[17px] leading-relaxed">
             {profile.bio.map((p) => <p>{p}</p>)}
           </div>
-          <div class="mt-8 flex flex-wrap items-center gap-2.5">
+          <div class="mt-8 flex flex-wrap items-center gap-3">
             <a class="btn border-ink bg-ink text-paper hover:opacity-90" href={`${base}Moye_Yu_CV.pdf`} target="_blank" rel="noopener">
               CV
             </a>
-            <span class="mr-2 text-[13px] text-mute">Updated October 2026</span>
-            <div id="contact" class="flex flex-wrap items-center gap-2.5">
-              <a href={`mailto:${profile.email}`} aria-label="Email" title="Email"
-                 class="grid size-11 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
-                <Icon name="email" />
-              </a>
-              {[
-                ['linkedin', 'LinkedIn', profile.linkedin],
-                ['scholar', 'Google Scholar', profile.social.scholar],
-                ['github', 'GitHub', profile.social.github],
-                ['x', 'Twitter / X', profile.social.x],
-                ['instagram', 'Instagram', profile.social.instagram],
-                ['youtube', 'YouTube', profile.social.youtube],
-              ].filter(([, , url]) => url).map(([name, label, url]) => (
-                <a href={url} rel="noopener" aria-label={label} title={label}
-                   class="grid size-11 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
-                  <Icon name={name} />
-                </a>
-              ))}
-            </div>
+            <span class="text-[13px] text-mute">Oct 26</span>
           </div>
         </div>
         <div class="reveal order-1 md:order-2">
@@ -72,6 +53,25 @@ const authors = (s = '') => s.split(/(Yu M)/).map((p) => ({ me: p === 'Yu M', p 
             <div aria-hidden="true" class="absolute -inset-2.5 rounded-full border border-line"></div>
             <img src={`${base}photo.jpg`} width="480" height="600" alt="Portrait of Moye Yu"
               class="relative aspect-square w-full rounded-full object-cover object-[50%_25%] shadow-[0_24px_48px_-24px_rgba(0,0,0,.4)]" />
+          </div>
+          <div id="contact" class="mt-8 flex items-center justify-center gap-2 md:justify-end">
+            <a href={`mailto:${profile.email}`} aria-label="Email" title="Email"
+               class="grid size-9 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
+              <Icon name="email" class="size-[18px]" />
+            </a>
+            {[
+              ['linkedin', 'LinkedIn', profile.linkedin],
+              ['scholar', 'Google Scholar', profile.social.scholar],
+              ['github', 'GitHub', profile.social.github],
+              ['x', 'Twitter / X', profile.social.x],
+              ['instagram', 'Instagram', profile.social.instagram],
+              ['youtube', 'YouTube', profile.social.youtube],
+            ].filter(([, , url]) => url).map(([name, label, url]) => (
+              <a href={url} rel="noopener" aria-label={label} title={label}
+                 class="grid size-9 place-items-center rounded-full bg-ink text-paper transition hover:opacity-80">
+                <Icon name={name} class="size-[18px]" />
+              </a>
+            ))}
           </div>
         </div>
       </div>
